@@ -1,15 +1,14 @@
-<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta name="google-site-verification" content="sroatnwLyzFL2YMukwivkWmLDTSgVzJ7_XVeWi1SiB4" />
 
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، التطبيقات، والاشتراكات بأسعار واضحة.">
+<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، رشق السوشيال ميديا، التطبيقات، البوتات، والاشتراكات بأسعار واضحة.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="صقر ستور | متجر رقمي">
-<meta property="og:description" content="متجر رقمي لشحن الألعاب والتطبيقات والاشتراكات.">
+<meta property="og:description" content="متجر رقمي لشحن الألعاب والتطبيقات والرشق والاشتراكات.">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="only dark">
 <meta name="theme-color" content="#000000">
@@ -20,7 +19,7 @@
 :root{color-scheme:only dark;--gold:#ff8c1a;--gold-grad:linear-gradient(135deg,#ffb35c 0%,#ff8c1a 55%,#f07000 100%);--white:#fff;--soft:#e8e8e8;--line:rgba(255,140,26,.55);--red:#ff8b8b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;background:#000}
-body,button,input,textarea{font-family:"Tajawal",-apple-system,BlinkMacSystemFont,"SF Arabic",system-ui,sans-serif}
+body,button,input,textarea,select{font-family:"Tajawal",-apple-system,BlinkMacSystemFont,"SF Arabic",system-ui,sans-serif}
 body{color:var(--white);font-weight:700;font-size:17px;line-height:1.65;min-height:100vh}
 [hidden]{display:none!important}
 button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -40,14 +39,16 @@ h1,h2,h3{font-weight:900;line-height:1.45}
 .btn-gold{background:var(--gold-grad);border-color:#ffb35c;color:#000;font-weight:900}
 .btn:disabled{opacity:.45}
 .btn-small{width:auto;min-height:44px;font-size:1rem}
-input,textarea{width:100%;background:#000;color:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:17px;font-weight:700;-webkit-appearance:none;appearance:none}
-input:focus,textarea:focus{border-color:var(--gold);outline:none}
-input::placeholder{color:#aaa}
+input,textarea,select{width:100%;background:#000;color:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:17px;font-weight:700;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:none}
+input::placeholder,textarea::placeholder{color:#aaa}
 label{display:block;margin-bottom:4px}
 .stack{display:flex;flex-direction:column;gap:14px}
 .box{background:rgba(0,0,0,.88);border:2px solid var(--line);border-radius:20px;padding:18px}
 .error{color:var(--red);min-height:1.4em}
 .center{text-align:center}
+.notice{border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;background:rgba(255,140,26,.08);color:#ffe2c2;font-size:.98rem;line-height:1.6}
+.proof-preview{max-width:100%;max-height:220px;border-radius:12px;border:1.5px solid var(--line);object-fit:contain;margin-inline:auto}
 
 .screen{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:30px 22px}
 .screen>*{flex:none}.screen>:first-child{margin-top:auto}.screen>:last-child{margin-bottom:auto}
@@ -76,7 +77,6 @@ main{padding:18px 0 60px}
 .cat span{display:block;padding:6px 3px 10px}
 .section{margin-bottom:30px}
 .section>h2{font-size:1.45rem;text-align:center;margin-bottom:12px}
-.list{display:flex;flex-direction:column;gap:16px}
 .item{border:2px solid var(--line);border-radius:22px;overflow:hidden;background:#000}
 .item .info{padding:6px 16px 16px;text-align:center;display:flex;flex-direction:column;gap:8px}
 .item h3{font-size:1.4rem}
@@ -106,7 +106,6 @@ header .search{margin:10px 0 8px;padding:10px 14px}
 .up{position:fixed;left:16px;bottom:18px;z-index:80;width:48px;height:48px;border-radius:50%;background:#000;border:2px solid var(--gold);font-size:1.4rem}
 .wa-fab{position:fixed;right:16px;bottom:18px;z-index:250;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.45);border:2px solid #fff}
 .wa-fab svg{width:28px;height:28px;fill:#fff}
-.link{background:none;border:0;text-decoration:underline;font-weight:700}
 </style>
 </head>
 <body>
@@ -118,36 +117,24 @@ header .search{margin:10px 0 8px;padding:10px 14px}
   <h1 class="intro-name gold-text">صقر ستور</h1>
 </div>
 
-<div id="auth" class="screen" hidden>
-  <form class="card-auth box stack" onsubmit="submitAuth(event)" novalidate>
-    <h1 class="gold-text center">صقر ستور</h1>
-    <div><label for="who">بريد Gmail</label><input id="who" type="email" dir="ltr" autocapitalize="none" placeholder="name@gmail.com"></div>
-    <div><label for="pass">كلمة السر</label><input id="pass" type="password" dir="ltr"></div>
-    <p class="error" id="authError" role="alert"></p>
-    <button class="btn btn-gold" id="authBtn">دخول</button>
-    <button type="button" class="link" id="modeBtn" onclick="up=!up;drawAuth()">ما عندك حساب؟ أنشئ حساب</button>
-    <button type="button" class="btn" onclick="googleLogin()">المتابعة عبر Google</button>
-  </form>
-</div>
-
 <div id="closed" class="screen" hidden style="z-index:200">
   <div class="card-auth box stack center"><h2 id="closedTitle">الموقع مغلق حالياً</h2><p id="closedHours"></p><a class="btn btn-gold" data-wa target="_blank" rel="noopener">تواصل عبر واتساب</a></div>
 </div>
 
-<div id="store" hidden>
+<div id="store">
   <header><div class="wrap">
     <div class="nav">
       <a class="row" href="#"><svg class="logo" id="logo" viewBox="0 0 400 400" aria-hidden="true"></svg><span class="brand gold-text">صقر ستور</span></a>
       <button class="burger" aria-label="القائمة" onclick="menu(true)"><i></i><i></i><i></i></button>
     </div>
-    <input class="search" id="search" type="search" placeholder="ابحث عن لعبة أو تطبيق..." aria-label="بحث" oninput="search(this.value)">
+    <input class="search" id="search" type="search" placeholder="ابحث عن لعبة أو تطبيق أو رشق..." aria-label="بحث" oninput="search(this.value)">
     <nav class="chips" id="chips"></nav>
   </div></header>
   <main class="wrap" id="view"></main>
 </div>
 
 <button class="up" id="up" aria-label="إلى الأعلى" onclick="scrollTo({top:0,behavior:'smooth'})" hidden>↑</button>
-<a class="wa-fab" id="waFab" data-wa target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" hidden>
+<a class="wa-fab" id="waFab" data-wa target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg>
 </a>
 <div class="shade" id="shade" hidden onclick="if(event.target===this)menu(false)"><nav class="drawer" id="drawer"></nav></div>
@@ -157,10 +144,10 @@ header .search{margin:10px 0 8px;padding:10px 14px}
 const CONFIG = {
   usdRate: 143,
   wallet: "0c238e5b01035e62fb44ff811078e433",
-  whatsapp: "967780958814",
+  whatsapp: "1994409394095",
   supabaseUrl: "https://hzvlihhkoyancsjrpwbd.supabase.co",
   supabaseKey: "sb_publishable_-6PnK32ZaEmbXQK9Rbzf6Q_nYqNnxVA",
-  orderUrl: ""
+  orderUrl: "" // اختياري: رابط Webhook أو Worker لإرسال الطلب مباشرة إلى البوت
 };
 const ITEMS = [
   {"id": "uc-60", "name": "60 شدة", "cat": "pubg", "art": ["uc", 1], "game": true, "usd": 1.15},
@@ -189,6 +176,13 @@ const ITEMS = [
   {"id": "ws-rbx", "name": "روبلوكس", "cat": "wholesale", "art": ["blocks"]},
   {"id": "ws-fb", "name": "إي فوتبول", "cat": "wholesale", "art": ["ball"]},
   {"id": "ws-ludo", "name": "يلا لودو", "cat": "wholesale", "art": ["dice"]},
+
+  /* قسم رشق السوشيال ميديا */
+  {"id": "tt-likes", "name": "رشق لايكات تيك توك", "cat": "social", "art": ["tiktok"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.004},
+  {"id": "tt-views", "name": "رشق مشاهدات تيك توك", "cat": "social", "art": ["tiktok"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.0015},
+  {"id": "ig-likes", "name": "رشق لايكات إنستغرام", "cat": "social", "art": ["instagram"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.004},
+  {"id": "ig-views", "name": "رشق مشاهدات إنستغرام", "cat": "social", "art": ["instagram"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.0015},
+
   {"id": "ap-tt", "name": "عملات تيك توك", "cat": "apps", "art": ["note"]},
   {"id": "ap-bigo", "name": "بيغو لايف", "cat": "apps", "art": ["mic"]},
   {"id": "ap-likee", "name": "لايكي", "cat": "apps", "art": ["play"]},
@@ -202,21 +196,25 @@ const ITEMS = [
   {"id": "ai-pro", "name": "ذكاء اصطناعي شهر", "cat": "subs", "art": ["ai"], "usd": 8},
   {"id": "ai-3m", "name": "ذكاء اصطناعي 3 أشهر", "cat": "subs", "art": ["ai"], "usd": 22},
   {"id": "ai-year", "name": "ذكاء اصطناعي سنة", "cat": "subs", "art": ["ai"], "usd": 80},
-  {"id": "bk-app", "name": "حجز تطبيق أندرويد", "cat": "build", "art": ["app"], "field": "اسم التطبيق والمزايا"},
-  {"id": "bk-web", "name": "حجز موقع", "cat": "build", "art": ["web"], "field": "عدد المنتجات والأقسام"},
-  {"id": "bk-shop", "name": "حجز متجر", "cat": "build", "art": ["shop"], "field": "اسم المتجر المطلوب"},
+
+  /* قسم حجز موقع أو تطبيق أو بوت */
+  {"id": "bk-app", "name": "حجز تطبيق أندرويد", "cat": "build", "art": ["app"], "field": "اسم التطبيق، المزايا، والواجهة المطلوبة"},
+  {"id": "bk-web", "name": "حجز موقع إلكتروني", "cat": "build", "art": ["web"], "field": "عدد المنتجات والأقسام ونظام الطلبات"},
+  {"id": "bk-shop", "name": "حجز متجر رقمي متكامل", "cat": "build", "art": ["shop"], "field": "اسم المتجر، طرق الدفع، واللوحة الإدارية"},
+  {"id": "bk-bot", "name": "حجز بوت تلغرام / واتساب", "cat": "build", "art": ["bot"], "field": "وظيفة البوت، الأوامر، والربط مع قاعدة البيانات"},
   {"id": "wa-num", "name": "رقم بدون شريحة", "cat": "numbers", "art": ["num"], "closed": true}
 ];
 const CATS = [
   {id:"pubg",name:"شدات ببجي",art:["uc",3]},
   {id:"ff",name:"فري فاير",art:["gem",3]},
+  {id:"social",name:"رشق السوشيال",art:["tiktok"]},
   {id:"wholesale",name:"المزيد من الألعاب",art:["pad"]},
   {id:"apps",name:"التطبيقات",art:["chat"]},
   {id:"subs",name:"الاشتراكات",art:["crown"]},
-  {id:"build",name:"متجر / موقع / تطبيق",art:["web"]},
+  {id:"build",name:"موقع / تطبيق / بوت",art:["bot"]},
   {id:"numbers",name:"أرقام",art:["num"]}
 ];
-const CHIPS=[["","الرئيسية"],["games","الألعاب"],["apps","التطبيقات"],["subs","الاشتراكات"],["build","حجز موقع"]];
+const CHIPS=[["","الرئيسية"],["games","الألعاب"],["social","الرشق"],["apps","التطبيقات"],["subs","الاشتراكات"],["build","حجز موقع / بوت"]];
 
 function art([type,n=1]){
   const O="#ff8c1a",D="#7a3d00";
@@ -230,6 +228,9 @@ function art([type,n=1]){
     s=[[100,74,1.2],[38,98,.65],[163,94,.7],[46,40,.5],[156,38,.45],[70,122,.35],[134,122,.35]].slice(0,n).reverse().map(p=>gem(...p)).join("");
   }else{
     const P={
+      tiktok:`<path d="M116 26v64a24 24 0 1 1-24-24"/><path d="M116 26c8 16 20 24 34 26"/>`,
+      instagram:`<rect x="52" y="24" width="96" height="96" rx="26"/><circle cx="100" cy="72" r="24"/><circle cx="130" cy="44" r="5" fill="${O}" stroke="none"/>`,
+      bot:`<rect x="56" y="34" width="88" height="76" rx="18"/><path d="M100 14v20M78 68h.1M122 68h.1M78 90h44"/>`,
       pad:`<path d="M66 45h68c24 0 40 30 40 55c0 20-20 22-38-6H64c-18 28-38 26-38 6c0-25 16-55 40-55z"/><path d="M72 58v24M60 70h24"/><circle cx="128" cy="62" r="6"/><circle cx="144" cy="78" r="6"/>`,
       sword:`<path d="M150 20l-70 80M150 20l-4 24l-58 66M70 90l30 30M76 114l-22 22"/>`,
       blocks:`<path d="M60 70h40v40H60zM100 70h40v40h-40zM80 30h40v40H80z"/>`,
@@ -287,113 +288,53 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mem={};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const latin=s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
+const latin=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵٦٧٨٩".indexOf(d)).trim();
 const phoneClean=s=>latin(s).replace(/[\s-]/g,"");
 const validPhone=s=>/^\+?\d{8,15}$/.test(s);
 const syp=u=>Math.round(u*CONFIG.usdRate).toLocaleString("en-US")+" ل.س";
 const waLink=t=>`https://wa.me/${CONFIG.whatsapp}${t?"?text="+encodeURIComponent(t):""}`;
 
-let session=store.get("saqr_user4"), current=null, qty=1, up=false;
-if(session&&CONFIG.supabaseKey&&!session.token)session=null;
-function drawAuth(){
-  $("authBtn").textContent=up?"إنشاء الحساب":"دخول";
-  $("modeBtn").textContent=up?"عندك حساب؟ سجّل دخول":"ما عندك حساب؟ أنشئ حساب";
-  $("authError").textContent="";
+/* تحكم الأسعار من البوت عبر Supabase أو localStorage */
+let priceMap = store.get("saqr_price_overrides") || {};
+let current=null, qty=1, proofData="";
+
+function itemUnitUsd(i){
+  const ov = priceMap[i.id];
+  if(typeof ov === "number" && ov > 0) return ov;
+  if(i.boost) return Number(i.unitUsd || 0);
+  return Number(i.usd || 0);
 }
-const authPost=(path,body)=>fetch(CONFIG.supabaseUrl+path,{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.supabaseKey},body:JSON.stringify(body)});
-const userHeaders=()=>({apikey:CONFIG.supabaseKey,Authorization:"Bearer "+session.token});
-const tokens=d=>({token:d.access_token,refresh:d.refresh_token,expires:Date.now()+(Number(d.expires_in)||3600)*1000});
-async function hashPass(text){
-  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("")}
-  let h=2166136261;for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619);return "t"+(h>>>0);
-}
-async function submitAuth(e){
-  e.preventDefault();
-  const id=$("who").value.trim().toLowerCase(), pass=$("pass").value, err=$("authError");
-  if(!/^[a-z0-9._%+-]+@gmail\.com$/.test(id)){err.textContent="استخدم بريد Gmail.";return}
-  if(pass.length<8){err.textContent="كلمة السر 8 خانات على الأقل.";return}
-  err.textContent="";$("authBtn").disabled=true;
-  try{
-    if(CONFIG.supabaseKey){
-      const r=await authPost(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{email:id,password:pass});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok)err.textContent=d.msg||d.error_description||(up?"تعذّر إنشاء الحساب.":"البيانات أو كلمة السر غير صحيحة.");
-      else if(!d.access_token)err.textContent="تم إنشاء الحساب، راجع بريدك لتأكيد الحساب ثم سجّل دخول.";
-      else session={id,...tokens(d)};
-    }else{
-      const users=store.get("saqr_users4")||{}, h=await hashPass(id+"|"+pass);
-      if(up&&users[id])err.textContent="الحساب موجود، سجّل دخول.";
-      else if(!up&&users[id]!==h)err.textContent="البيانات غير صحيحة. إذا ما عندك حساب أنشئ حساب.";
-      else{users[id]=h;store.set("saqr_users4",users);session={id}}
-    }
-    if(session){store.set("saqr_user4",session);$("pass").value="";enter()}
-  }catch{err.textContent="تعذّر الاتصال، حاول مرة ثانية."}
-  $("authBtn").disabled=false;
-}
-function googleLogin(){
-  if(!CONFIG.supabaseKey||!location.protocol.startsWith("http")){$("authError").textContent="دخول Google يعمل بعد رفع الموقع وربط Supabase.";return}
-  location.href=`${CONFIG.supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin+location.pathname)}`;
-}
-async function finishGoogle(p){
-  const q=new URLSearchParams(location.search);
-  const errDesc=p.get("error_description")||q.get("error_description")||p.get("error")||q.get("error");
-  const code=q.get("code")||p.get("code");
-  history.replaceState(null,"",location.pathname);
-  if(errDesc){$("authError").textContent="Google: "+decodeURIComponent(errDesc);return}
-  try{
-    if(code){
-      const verifier=store.get("saqr_pkce_verifier");
-      const r=await authPost("/auth/v1/token?grant_type=pkce",{auth_code:code,code_verifier:verifier});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok||!d.access_token)throw new Error(d.msg||d.error_description||"فشل تبديل رمز الدخول");
-      session=tokens(d);
-    }else{
-      if(!p.get("access_token")){$("authError").textContent="لم يكتمل الدخول، حاول مرة ثانية.";return}
-      session=tokens(Object.fromEntries(p));
-    }
-    const r=await fetch(CONFIG.supabaseUrl+"/auth/v1/user",{headers:userHeaders()});
-    if(!r.ok)throw new Error("تعذّر التحقق من الحساب");
-    const u=await r.json();
-    session.id=u.email||"user";
-    store.set("saqr_user4",session);
-  }catch(ex){
-    session=null;
-    $("authError").textContent=ex.message||"تعذّر التحقق من الحساب.";
+function itemTotalUsd(i, q){
+  const ov = priceMap[i.id];
+  if(i.boost){
+    return Number((itemUnitUsd(i) * q).toFixed(2));
   }
+  if(typeof ov === "number" && ov > 0) return Number((ov * q).toFixed(2));
+  return i.usd ? Number((i.usd * q).toFixed(2)) : 0;
 }
-async function freshToken(){
-  if(session&&session.expires&&Date.now()>session.expires-60000){
-    const r=await authPost("/auth/v1/token?grant_type=refresh_token",{refresh_token:session.refresh});
-    if(!r.ok)return null;
-    session={id:session.id,...tokens(await r.json())};store.set("saqr_user4",session);
-  }
-  return session?.token||CONFIG.supabaseKey;
+function isPaidItem(i){
+  return Boolean(i.usd || i.boost || (typeof priceMap[i.id] === "number" && priceMap[i.id] > 0));
 }
-function enter(){
-  $("auth").hidden=!!session;
-  $("store").hidden=!session;
-  $("waFab").hidden=!session;
-  $("up").hidden=true;
-  if(session)route();
-}
-function logout(){menu(false);session=null;store.set("saqr_user4",null);location.hash="";enter()}
 
 function menu(open){
   $("shade").hidden=!open;
   if(!open)return;
   $("drawer").innerHTML=`<button class="btn" onclick="menu(false)">إغلاق</button>
-    <small>حسابي</small><p dir="ltr" style="text-align:right;overflow-wrap:anywhere">${esc(session.id)}</p>
     <small>الأقسام</small><a class="btn" href="#" onclick="menu(false)">الرئيسية</a>
     ${CATS.map(c=>`<a class="btn" href="#cat/${c.id}" onclick="menu(false)">${c.name}</a>`).join("")}
-    <small>الإعدادات</small>
-    <a class="btn" target="_blank" rel="noopener" href="${waLink()}">تواصل معنا واتساب</a>
-    <button class="btn" onclick="logout()">تسجيل الخروج</button>`;
+    <small>التواصل</small>
+    <a class="btn" target="_blank" rel="noopener" href="${waLink()}">تواصل معنا واتساب</a>`;
 }
 
 const priceHtml=(u,q=1)=>`<div class="price">${syp(u*q)}</div><div class="usd">$${(u*q).toFixed(2)}</div>`;
-const itemCard=i=>`<article class="item">${art(i.art)}<div class="info"><h3>${i.name}</h3>
-  ${i.usd?priceHtml(i.usd):`<div class="usd">${i.closed?"مغلق حالياً":"السعر حسب الطلب"}</div>`}
+const itemCard=i=>{
+  const paid=isPaidItem(i);
+  const unit=itemUnitUsd(i);
+  const sub=i.boost?`<div class="usd">من ${i.minQty} إلى ${i.maxQty.toLocaleString("en-US")}</div>`:(paid?priceHtml(unit):`<div class="usd">${i.closed?"مغلق حالياً":"السعر حسب الطلب"}</div>`);
+  return `<article class="item">${art(i.art)}<div class="info"><h3>${i.name}</h3>
+  ${sub}
   ${i.closed?'<button class="btn" disabled>مغلق</button>':`<a class="btn btn-gold" href="#buy/${i.id}">اشتري</a>`}</div></article>`;
+};
 const section=(c,list)=>list.length?`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="grid">${list.map(itemCard).join("")}</div></section>`:"";
 const norm=s=>latin(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 const catsFor=id=>id==="games"?CATS.filter(c=>["pubg","ff","wholesale"].includes(c.id)):id?CATS.filter(c=>c.id===id):CATS;
@@ -403,37 +344,70 @@ function search(q){
   $("view").innerHTML=CATS.map(c=>section(c,ITEMS.filter(i=>i.cat===c.id&&norm(i.name+" "+c.name).includes(n)))).join("")||'<p class="center">لا يوجد منتج بهذا الاسم.</p>';
 }
 function route(){
-  if($("store").hidden)return;
   const [page,id]=location.hash.slice(1).split("/"), view=$("view");
   const item=page==="buy"&&ITEMS.find(i=>i.id===id&&!i.closed), cat=page==="cat"?id:"";
   window.scrollTo(0,0);
   $("chips").innerHTML=CHIPS.map(([c,t])=>`<a class="${!item&&c===cat?"on":""}" href="#${c?"cat/"+c:""}">${t}</a>`).join("");
-  if(item){current=item;qty=1;view.innerHTML=checkout(item);return}
+  if(item){current=item;qty=item.boost?item.minQty:1;proofData="";view.innerHTML=checkout(item);return}
   const tiles=cat?"":`<div class="cats">${CATS.map(c=>`<a class="cat" href="#cat/${c.id}">${art(c.art)}<span>${c.name}</span></a>`).join("")}</div>`;
   view.innerHTML=tiles+catsFor(cat).map(c=>section(c,ITEMS.filter(i=>i.cat===c.id))).join("");
 }
 const field=(id,text,attrs="")=>`<div><label for="${id}">${text}</label><input id="${id}" ${attrs}></div>`;
 function checkout(i){
-  const paid=!!i.usd;
+  const paid=isPaidItem(i);
+  const totalUsd=itemTotalUsd(i,qty);
   return `<div class="stack">
   <div class="head"><h2 class="gold-text">${paid?"الدفع":"طلب حجز"}</h2><a class="btn btn-small" href="#cat/${i.cat}">رجوع</a></div>
   <div class="box center stack"><h2>${i.name}</h2>
-  ${paid?`<div class="qty"><span>الكمية</span><div><button type="button" aria-label="إنقاص" onclick="setQty(-1)">−</button><strong id="qty">1</strong><button type="button" aria-label="زيادة" onclick="setQty(1)">+</button></div></div>
-    <div><p>المبلغ المطلوب (ليرة سورية جديدة)</p><div id="total">${priceHtml(i.usd)}</div></div>`:""}</div>
+  ${i.boost?`<div class="qty"><span>الكمية (100 - 100,000)</span><div><button type="button" aria-label="إنقاص" onclick="setQty(-100)">−</button><strong id="qty">${qty}</strong><button type="button" aria-label="زيادة" onclick="setQty(100)">+</button></div></div>
+    <div><label for="boostQty">أو أدخل الكمية مباشرة</label><input id="boostQty" type="number" min="${i.minQty}" max="${i.maxQty}" value="${qty}" oninput="setExactQty(this.value)"></div>`
+    :(paid?`<div class="qty"><span>الكمية</span><div><button type="button" aria-label="إنقاص" onclick="setQty(-1)">−</button><strong id="qty">1</strong><button type="button" aria-label="زيادة" onclick="setQty(1)">+</button></div></div>`:"")}
+  ${paid?`<div><p>المبلغ المطلوب (ليرة سورية جديدة)</p><div id="total">${priceHtml(totalUsd,1)}</div></div>`:""}</div>
   ${paid?`<div class="box stack"><h3>1) حوّل المبلغ على شيفرة شام كاش</h3><p class="wallet">${CONFIG.wallet}</p><button type="button" class="btn btn-gold" onclick="copyWallet(this)">نسخ الشيفرة</button></div>`:""}
   <form class="box stack" onsubmit="sendOrder(event)" novalidate>
     <h3>${paid?"2) بعد التحويل اكتب بياناتك":"اكتب بياناتك"}</h3>
     ${field("cname","الاسم *",'autocomplete="name"')}
     ${field("phone","رقم واتساب شغّال *",'type="tel" dir="ltr"')}
+    ${i.boost?field("targetUrl","رابط الحساب أو المنشور *",'type="url" dir="ltr" placeholder="https://..."'):""}
     ${i.game?field("player","ID اللاعب *",'dir="ltr" inputmode="numeric"'):""}
-    ${paid?field("ref","رقم عملية التحويل *",'dir="ltr"'):field("details",(i.field||"المطلوب (الكمية أو الباقة)")+" *")}
+    ${paid?field("ref","رقم عملية التحويل (أو ارفق صورة الإثبات أدناه)",'dir="ltr"'):field("details",(i.field||"المطلوب (الكمية أو الباقة)")+" *")}
+    ${paid?`<div><label for="proof">صورة إثبات الدفع (اختياري إذا لم يتوفر رقم التحويل)</label><input id="proof" type="file" accept="image/*" onchange="onProofChange(this)"><img id="proofPreview" class="proof-preview" alt="معاينة إثبات الدفع" hidden></div>`:""}
     <div><label for="note">ملاحظة (اختياري)</label><textarea id="note" rows="3" maxlength="500"></textarea></div>
+    <p class="notice">ضمان صقر ستور: في حال تم إرسال مبلغ ناقص سيتم إرجاع الأموال إليك، وفي حال واجهت أي مشكلة في تنفيذ الطلب سيتم إرجاع الأموال.</p>
     <p class="center" style="color:var(--gold)">${paid?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك لتحديد السعر والتفاصيل"}</p>
     <p class="error" id="formError" role="alert"></p>
     <button class="btn btn-gold" id="sendBtn">${paid?"دفعت — أرسل الطلب":"أرسل طلب الحجز"}</button>
   </form></div>`;
 }
-function setQty(d){qty=Math.min(20,Math.max(1,qty+d));$("qty").textContent=qty;$("total").innerHTML=priceHtml(current.usd,qty)}
+function setQty(d){
+  if(current.boost){
+    qty=Math.min(current.maxQty,Math.max(current.minQty,qty+d));
+    if($("boostQty"))$("boostQty").value=qty;
+  }else{
+    qty=Math.min(20,Math.max(1,qty+d));
+  }
+  $("qty").textContent=qty;
+  $("total").innerHTML=priceHtml(itemTotalUsd(current,qty),1);
+}
+function setExactQty(v){
+  const n=Number(latin(v));
+  if(!Number.isFinite(n))return;
+  qty=Math.min(current.maxQty,Math.max(current.minQty,Math.round(n)));
+  $("qty").textContent=qty;
+  $("total").innerHTML=priceHtml(itemTotalUsd(current,qty),1);
+}
+function onProofChange(input){
+  const f=input.files&&input.files[0];
+  if(!f){proofData="";$("proofPreview").hidden=true;return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    proofData=String(reader.result||"");
+    const img=$("proofPreview");
+    img.src=proofData;
+    img.hidden=false;
+  };
+  reader.readAsDataURL(f);
+}
 async function copyWallet(b){
   try{await navigator.clipboard.writeText(CONFIG.wallet)}
   catch{const t=document.createElement("textarea");t.value=CONFIG.wallet;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
@@ -441,31 +415,65 @@ async function copyWallet(b){
 }
 async function sendOrder(e){
   e.preventDefault();
-  const i=current, val=id=>$(id)?latin($(id).value):"";
-  const o={item:i.id,qty,name:val("cname"),phone:phoneClean(val("phone")),player:val("player"),ref:val("ref"),details:val("details"),note:val("note")};
-  const problem=o.name.length<2?"اكتب اسمك.":!validPhone(o.phone)?"اكتب رقم واتساب صحيح.":$("player")&&!/^\d{5,20}$/.test(o.player)?"اكتب ID اللاعب (أرقام فقط).":$("ref")&&o.ref.length<3?"اكتب رقم عملية التحويل.":$("details")&&!o.details?"اكتب المطلوب.":"";
+  const i=current, paid=isPaidItem(i), val=id=>$(id)?latin($(id).value):"";
+  const o={item:i.id,qty,name:val("cname"),phone:phoneClean(val("phone")),targetUrl:val("targetUrl"),player:val("player"),ref:val("ref"),details:val("details"),note:val("note"),hasProof:Boolean(proofData)};
+  const problem=o.name.length<2?"اكتب اسمك."
+    :!validPhone(o.phone)?"اكتب رقم واتساب صحيح."
+    :$("targetUrl")&&!/^https?:\/\/.+/i.test(o.targetUrl)?"اكتب رابط الحساب أو المنشور بشكل صحيح."
+    :$("player")&&!/^\d{5,20}$/.test(o.player)?"اكتب ID اللاعب (أرقام فقط)."
+    :(paid&&o.ref.length<3&&!o.hasProof)?"اكتب رقم عملية التحويل أو ارفق صورة إثبات الدفع."
+    :$("details")&&!o.details?"اكتب المطلوب.":"";
   $("formError").textContent=problem;
   if(problem)return;
   const btn=$("sendBtn"), form=btn.form, text=btn.textContent;
   btn.disabled=true;btn.textContent="جارٍ الإرسال...";
   let sent=false;
+  const totalUsd=paid?itemTotalUsd(i,qty):0;
+  const summary=[`${i.name} × ${qty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
   if(CONFIG.supabaseKey){
     try{
-      const bearer=await freshToken()||CONFIG.supabaseKey;
-      const totalUsd=i.usd?Number((i.usd*qty).toFixed(2)):0;
-      const summary=[`${i.name}${i.usd?" × "+qty:""}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
       const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/orders`,{
         method:"POST",
-        headers:{"Content-Type":"application/json","Prefer":"return=minimal",apikey:CONFIG.supabaseKey,Authorization:"Bearer "+bearer},
-        body:JSON.stringify({user_id:o.phone||(session?session.id:"guest"),total:totalUsd,status:summary})
+        headers:{"Content-Type":"application/json","Prefer":"return=minimal",apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey},
+        body:JSON.stringify({user_id:o.phone||"guest",total:totalUsd,status:summary})
       });
       sent=r.ok;
     }catch{}
   }
-  if(sent){form.innerHTML=`<h2 class="center gold-text">وصلنا طلبك</h2><p class="center">${i.usd?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك قريباً"}</p><a class="btn btn-gold" href="#">الرئيسية</a>`;return}
-  const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name}${i.usd?" × "+qty:""}`,i.usd&&`المبلغ: ${syp(i.usd*qty)} ($${(i.usd*qty).toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
+  if(CONFIG.orderUrl){
+    try{
+      const wr=await fetch(CONFIG.orderUrl,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})
+      });
+      if(wr.ok)sent=true;
+    }catch{}
+  }
+  if(sent){form.innerHTML=`<h2 class="center gold-text">وصلنا طلبك</h2><p class="center">${paid?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك قريباً"}</p><p class="notice center">ضمان صقر ستور: في حال إرسال مبلغ ناقص أو وجود أي مشكلة في التنفيذ يتم إرجاع الأموال.</p><a class="btn btn-gold" href="#">الرئيسية</a>`;return}
+  const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name} × ${qty}`,paid&&`المبلغ: ${syp(totalUsd)} ($${totalUsd.toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,o.hasProof&&"ملاحظة: يوجد صورة إثبات دفع (أرفقها في المحادثة)",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
   btn.disabled=false;btn.textContent=text;
   $("formError").innerHTML=`تعذّر الإرسال التلقائي. <a class="btn" target="_blank" rel="noopener" href="${waLink(msg)}">أرسل الطلب على واتساب</a>`;
+}
+
+async function loadRemotePrices(){
+  if(!CONFIG.supabaseKey)return;
+  try{
+    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/price_overrides?select=item_id,usd_price`,{headers:{apikey:CONFIG.supabaseKey}});
+    if(!r.ok)return;
+    const rows=await r.json();
+    if(Array.isArray(rows)){
+      const next={...priceMap};
+      for(const row of rows){
+        if(row&&row.item_id&&typeof Number(row.usd_price)==="number"&&Number(row.usd_price)>0){
+          next[row.item_id]=Number(row.usd_price);
+        }
+      }
+      priceMap=next;
+      store.set("saqr_price_overrides",priceMap);
+      route();
+    }
+  }catch{}
 }
 async function loadStoreSettings(){
   if(!CONFIG.supabaseKey)return;
@@ -479,15 +487,13 @@ async function loadStoreSettings(){
 $("scenery").innerHTML=`<g fill="none" stroke="#fff" stroke-width="1.5"><path d="M0 390L130 250L200 330L290 210L430 390M370 320L520 180L610 300L680 240L800 370"/><path d="M0 420Q200 370 400 420T800 410M0 460Q220 430 420 465T800 450M260 500Q330 450 400 440T470 410"/>${[30,70,110,690,735,775].map((x,n)=>{const h=70+n%3*22;return `<path d="M${x} 450V${450-h}M${x-20} ${450-h*.3}L${x} ${450-h*.65}L${x+20} ${450-h*.3}M${x-16} ${450-h*.65}L${x} ${450-h}L${x+16} ${450-h*.65}"/>`}).join("")}<circle cx="650" cy="90" r="34"/></g>`;
 buildLion();
 $("logo").innerHTML=$("lion").innerHTML.replace(/ (class|style|pathLength)="[^"]*"/g,m=>m.includes("dot")?m:"");
-drawAuth();
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=waLink());
 window.addEventListener("hashchange",()=>{$("search").value="";route()});
 window.addEventListener("scroll",()=>$("up").hidden=$("store").hidden||scrollY<400);
+route();
 loadStoreSettings();
-const backHash=new URLSearchParams(location.hash.slice(1));
-const backQuery=new URLSearchParams(location.search);
-if(backHash.get("access_token")||backHash.get("error")||backQuery.get("code")||backQuery.get("error")){$("intro").hidden=true;finishGoogle(backHash).then(enter)}
-else setTimeout(()=>{$("intro").classList.add("out");setTimeout(()=>{$("intro").hidden=true;enter()},500)},4000);
+loadRemotePrices();
+setTimeout(()=>{$("intro").classList.add("out");setTimeout(()=>{$("intro").hidden=true},500)},4000);
 </script>
 </body>
 </html>
