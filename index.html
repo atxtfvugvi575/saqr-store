@@ -461,6 +461,7 @@ async function sendOrder(e){
   const btn=$("sendBtn"), form=btn.form, text=btn.textContent;
   btn.disabled=true;btn.textContent="جارٍ الإرسال...";
   let sent=false;
+  let debugErr="";
   const totalUsd=paid?Number((i.usd*(i.boost?1:qty)).toFixed(2)):0;
   const summary=[`${i.name} × ${finalQty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
 
@@ -478,13 +479,18 @@ async function sendOrder(e){
   const notesText=[`الكمية: ${finalQty}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
 
   if(CONFIG.orderUrl){
-    try{const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});if(wr.ok)sent=true}catch{}
+    try{const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});if(wr.ok)sent=true}catch(err){debugErr=err?.message||String(err)}
   }
   if(!sent && CONFIG.supabaseKey){
     try{
       const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/orders`,{
         method:"POST",
-        headers:{"Content-Type":"application/json","Prefer":"return=representation",apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey},
+        headers:{
+          "Content-Type":"application/json",
+          "Prefer":"return=minimal",
+          apikey:CONFIG.supabaseKey,
+          Authorization:"Bearer "+CONFIG.supabaseKey
+        },
         body:JSON.stringify({
           product_title:`${i.name} × ${finalQty}`,
           category:categoryLabel,
@@ -496,13 +502,20 @@ async function sendOrder(e){
           status:"جديد"
         })
       });
-      sent=r.ok;
-    }catch{}
+      if(r.ok){
+        sent=true;
+      }else{
+        const errTxt=await r.text().catch(()=>"");
+        debugErr=`خطأ ${r.status}: ${errTxt||"فشل الإرسال"}`;
+      }
+    }catch(err){
+      debugErr=`خطأ شبكة: ${err?.message||err}`;
+    }
   }
   if(sent){form.innerHTML=`<h2 class="center gold-text">وصلنا طلبك</h2><p class="center">${paid?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك قريباً"}</p><p class="notice center">ضمان صقر ستور: في حال إرسال مبلغ ناقص أو وجود أي مشكلة في التنفيذ يتم إرجاع الأموال.</p><a class="btn btn-gold" href="#">الرئيسية</a>`;return}
   const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name} × ${finalQty}`,paid&&`المبلغ: ${syp(totalUsd)} ($${totalUsd.toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
   btn.disabled=false;btn.textContent=text;
-  $("formError").innerHTML=`تعذّر الإرسال التلقائي. <a class="btn" target="_blank" rel="noopener" href="${waLink(msg)}">أرسل الطلب على واتساب</a>`;
+  $("formError").innerHTML=`تعذّر الإرسال التلقائي${debugErr?` (${debugErr})`:""}. <a class="btn" target="_blank" rel="noopener" href="${waLink(msg)}">أرسل الطلب على واتساب</a>`;
 }
 
 async function loadRemoteConfig(){
