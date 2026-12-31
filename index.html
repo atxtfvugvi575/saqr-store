@@ -52,10 +52,10 @@ label{display:block;margin-bottom:4px}
 .card-auth{width:min(400px,100%)}
 #intro{transition:opacity .5s}#intro.out{opacity:0}
 #lion{width:min(380px,82vw);aspect-ratio:1}
-#lion path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t) ease-in-out var(--d) forwards}
+#lion path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t) ease-in-out var(--d) forwards}
 #lion .dot{fill:#fff;opacity:0;animation:show .3s var(--d) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes show{to{opacity:1}}
-.intro-name{font-size:2.2rem;opacity:0;animation:show .6s 3s forwards}
+.intro-name{font-size:2.2rem;opacity:0;animation:show .6s 2.2s forwards}
 
 header{position:sticky;top:0;z-index:40;background:#000;border-bottom:2px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -91,7 +91,7 @@ main{padding:18px 0 60px}
 @media (prefers-reduced-motion:reduce){#lion path{animation:none;stroke-dashoffset:0}#lion .dot,.intro-name{animation:none;opacity:1}}
 header .row{display:flex;align-items:center;gap:8px}
 .logo{width:44px;height:44px}
-.logo path{fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.logo path{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .logo circle{fill:#fff}
 header .search{margin:10px 0 8px;padding:10px 14px}
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
@@ -178,7 +178,6 @@ const FB_SERVICES = [
 ];
 
 const BASE_ITEMS = [
-  // الألعاب (شدات ببجي + جواهر فري فاير فقط)
   {"id":"uc-60","name":"60 شدة","cat":"pubg","art":["uc",1],"game":true,"usd":1.15},
   {"id":"uc-180","name":"180 شدة","cat":"pubg","art":["uc",2],"game":true,"usd":3.4},
   {"id":"uc-325","name":"325 شدة","cat":"pubg","art":["uc",2],"game":true,"usd":5.9},
@@ -193,25 +192,19 @@ const BASE_ITEMS = [
   {"id":"ff-1060","name":"1060 جوهرة","cat":"ff","art":["gem",5],"game":true,"usd":10.8},
   {"id":"ff-2180","name":"2180 جوهرة","cat":"ff","art":["gem",6],"game":true,"usd":21.6},
 
-  // الاشتراكات (ChatGPT و Gemini فقط)
   {"id":"chatgpt-month","name":"ChatGPT شهر","cat":"subs","art":["ai"],"usd":32},
   {"id":"gemini-month","name":"Gemini شهر","cat":"subs","art":["gemini"],"usd":32},
 
-  // رشق إنستغرام أولاً (متابعين ← مشاهدات ← لايكات ← حفظ ← مشاركات)
   ...IG_SERVICES.flatMap(([k,label,ratePerK,note])=>
     BOOST_TIERS.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
   ),
-
-  // رشق فيسبوك (متابعين ← مشاهدات ← لايكات/تفاعلات ← حفظ ← مشاركات)
   ...FB_SERVICES.flatMap(([k,label,ratePerK,note])=>
     BOOST_TIERS.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
   ),
 
-  // قسم الأرقام الفيك (واتساب فيك + تلغرام معاً)
   {"id":"wa-fake","name":"رقم واتساب فيك","cat":"numbers","art":["num"],"contactOnly":true,"noteBadge":"تواصل واستلم رقمك"},
   {"id":"tg-fake","name":"رقم تلغرام","cat":"numbers","art":["tg"],"contactOnly":true,"noteBadge":"تواصل واستلم رقمك"},
 
-  // حجز موقع / تطبيق / بوت
   {"id":"bk-app","name":"حجز تطبيق أندرويد","cat":"build","art":["app"],"field":"اسم التطبيق والمزايا"},
   {"id":"bk-web","name":"حجز موقع إلكتروني","cat":"build","art":["web"],"field":"عدد المنتجات والأقسام"},
   {"id":"bk-bot","name":"حجز بوت تلغرام / واتساب","cat":"build","art":["bot"],"field":"وظيفة البوت والأوامر"}
@@ -256,33 +249,38 @@ function art([type,n=1]){
 }
 
 function buildLion(){
-  const parts=[];
-  const add=(d,start,time,cls="")=>parts.push(`<path pathLength="1" d="${d}" class="${cls}" style="--d:${start}s;--t:${time}s"/>`);
-  const mirror=d=>d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(_,x,y)=>`${400-x} ${y}`);
-  const both=(d,s,t)=>{add(d,s,t);add(mirror(d),s,t);};
-  both("M150 180 Q165 166 182 182 Q166 190 150 180",0,.5);
-  both("M142 166 Q165 150 188 171",.2,.4);
-  add("M180 228 Q200 218 220 228 Q216 242 200 250 Q184 242 180 228 Z",.5,.45);
-  both("M187 186 Q189 205 180 228",.65,.35);
-  add("M200 250 L200 264",.9,.15);
-  both("M200 264 Q184 280 166 268",1,.3);
-  both("M174 278 Q200 316 200 298",1.15,.3);
-  both("M200 122 Q160 122 136 148 Q120 178 130 215 Q128 250 154 272 Q168 312 200 318",1.3,.7);
-  both("M142 142 Q112 108 122 92 Q148 90 166 126",1.8,.4);
-  both("M140 130 Q126 110 130 104 Q143 105 153 126",2,.3);
-  both("M200 130 Q196 148 200 162",2,.3);
-  both("M168 244 L112 236 M168 254 L116 260",2.1,.3);
-  const ring=(count,r1,r2,offset,start,span)=>{
-    const p=(a,r)=>`${(200+Math.sin(a)*r).toFixed(1)} ${(205-Math.cos(a)*r).toFixed(1)}`;
-    const step=Math.PI*2/count;
-    for(let i=0;i<count;i++){
-      const a=(i+offset)*step;
-      add(`M${p(a-step/2,r1)} Q${p(a-step*.35,r2-6)} ${p(a+step*.18,r2)} Q${p(a+step*.15,(r1+r2)/2)} ${p(a+step/2,r1)}`,(start+i/count*span).toFixed(2),.35);
-    }
-  };
-  ring(14,128,162,0,2.2,.6);
-  ring(18,158,194,.5,2.7,.8);
-  document.getElementById("lion").innerHTML=parts.join("")+[165,235].map(x=>`<circle class="dot" cx="${x}" cy="179" r="5" style="--d:.45s"/>`).join("");
+  const lionEl = document.getElementById("lion");
+  if(!lionEl) return;
+  try{
+    const paths = [
+      // رأس الأسد واللبدة الذهبية المتناظرة
+      "M200 72 C158 72 128 96 118 128 C96 138 86 164 96 190 C78 210 84 244 110 260 C106 288 128 314 156 318 C170 336 188 344 200 344",
+      "M200 72 C242 72 272 96 282 128 C304 138 314 164 304 190 C322 210 316 244 290 260 C294 288 272 314 244 318 C230 336 212 344 200 344",
+      // الوجه
+      "M200 114 C168 114 146 136 142 172 C138 206 148 244 170 272 C182 288 194 296 200 298",
+      "M200 114 C232 114 254 136 258 172 C262 206 252 244 230 272 C218 288 206 296 200 298",
+      // الأذنان
+      "M144 132 L120 100 L148 106 L162 122",
+      "M256 132 L280 100 L252 106 L238 122",
+      // العينان
+      "M158 174 Q172 162 186 176 Q172 186 158 174 Z",
+      "M242 174 Q228 162 214 176 Q228 186 242 174 Z",
+      // الأنف والفم
+      "M184 220 L216 220 L205 240 L195 240 Z",
+      "M200 240 L200 258",
+      "M172 262 Q188 276 200 258 Q212 276 228 262",
+      // الشوارب
+      "M152 232 L114 226 M152 244 L112 248 M156 256 L122 268",
+      "M248 232 L286 226 M248 244 L288 248 M244 256 L278 268",
+      // أشعة اللبدة
+      "M200 72 L200 44 M156 84 L138 58 M244 84 L262 58 M116 124 L86 108 M284 124 L314 108"
+    ];
+    const html = paths.map((d,i)=>`<path pathLength="1" d="${d}" style="--d:${(i*0.12).toFixed(2)}s;--t:0.55s"/>`).join("")
+      + `<circle class="dot" cx="172" cy="174" r="6" style="--d:0.7s"/><circle class="dot" cx="228" cy="174" r="6" style="--d:0.7s"/>`;
+    lionEl.innerHTML = html;
+  }catch{
+    lionEl.innerHTML = `<circle cx="200" cy="200" r="110" fill="none" stroke="#ff8c1a" stroke-width="6"/><text x="200" y="218" text-anchor="middle" font-size="64" font-weight="900" fill="#ff8c1a">صقر</text>`;
+  }
 }
 
 const $=id=>document.getElementById(id);
@@ -322,4 +320,206 @@ function getCats(){
 }
 function getItems(){
   return [...BASE_ITEMS, ...(botControl.extraItems||[])]
-    .filter(i=>!(botControl.
+    .filter(i=>!(botControl.hiddenItems||[]).includes(i.id))
+    .map(i=>{
+      const ov = botControl.priceOverrides?.[i.id];
+      return (typeof ov==="number" && ov>0) ? {...i, usd:ov} : i;
+    });
+}
+
+let current=null, qty=1, proofData="", introDone=false;
+
+function finishIntro(){
+  if(introDone) return;
+  introDone = true;
+  const intro = $("intro");
+  if(intro && !intro.hidden){
+    intro.classList.add("out");
+    setTimeout(()=>{intro.hidden=true;},450);
+  }
+  if($("waFab")) $("waFab").hidden = false;
+}
+
+function menu(open){
+  $("shade").hidden=!open;
+  if(!open)return;
+  const cats=getCats();
+  $("drawer").innerHTML=`<button class="btn" onclick="menu(false)">إغلاق</button>
+    <small>الأقسام</small>
+    <a class="btn" href="#" onclick="menu(false)">الرئيسية</a>
+    <a class="btn" href="#fav" onclick="menu(false)">★ المفضلة (${favs.length})</a>
+    ${cats.map(c=>`<a class="btn" href="#cat/${c.id}" onclick="menu(false)">${c.name}</a>`).join("")}
+    <small>التواصل</small>
+    <a class="btn" target="_blank" rel="noopener" href="${waLink()}">تواصل معنا واتساب</a>`;
+}
+
+const priceHtml=(u,q=1)=>`<div class="price">${syp(u*q)}</div><div class="usd">$${(u*q).toFixed(2)}</div>`;
+const itemCard=i=>{
+  const starred = isFav(i.id);
+  const actionBtn = i.contactOnly
+    ? `<a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد "+i.name)}">تواصل واستلم رقمك</a>`
+    : `<a class="btn btn-gold" href="#buy/${i.id}">اشتري</a>`;
+  return `<article class="item">
+    <button type="button" class="star-btn ${starred?"on":""}" aria-label="إضافة إلى المفضلة" onclick="toggleFav('${i.id}')">${starred?"★":"☆"}</button>
+    ${art(i.art)}<div class="info"><h3>${i.name}</h3>
+    ${i.contactOnly?"" : (i.noteBadge?`<div class="usd" style="color:var(--gold)">${i.noteBadge}</div>`:"" + (i.usd?priceHtml(i.usd):`<div class="usd">السعر حسب الطلب</div>`))}
+    ${actionBtn}</div></article>`;
+};
+const section=(c,list)=>list.length
+  ?`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="grid">${list.map(itemCard).join("")}</div></section>`
+  :`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="box center"><p class="usd">${c.emptyNote||"لا توجد منتجات حالياً."}</p></div></section>`;
+const norm=s=>latin(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/شدات/g,"شده");
+const catsFor=(id,cats)=>{
+  if(id==="games")return cats.filter(c=>["pubg","ff"].includes(c.id));
+  if(id)return cats.filter(c=>c.id===id);
+  return cats;
+};
+function search(q){
+  const n=norm(q), cats=getCats(), items=getItems();
+  if(!n){route();return}
+  $("view").innerHTML=cats.map(c=>section(c,items.filter(i=>i.cat===c.id&&norm(i.name+" "+c.name+" "+(i.noteBadge||"")).includes(n)))).join("")||'<p class="center">لا يوجد منتج بهذا الاسم.</p>';
+}
+function route(){
+  const [page,id]=location.hash.slice(1).split("/"), view=$("view");
+  const cats=getCats(), items=getItems();
+  const item=page==="buy"&&items.find(i=>i.id===id);
+  const isFavPage = page==="fav";
+  const cat=!isFavPage&&page==="cat"?id:"";
+  window.scrollTo(0,0);
+  $("chips").innerHTML=CHIPS.map(([c,t])=>`<a class="${!item&&((isFavPage&&c==="fav")||(!isFavPage&&c===cat))?"on":""}" href="#${c?(c==="fav"?"fav":"cat/"+c):""}">${t}</a>`).join("");
+  if(item){current=item;qty=1;proofData="";view.innerHTML=checkout(item);return}
+  if(isFavPage){
+    const favItems = items.filter(i=>favs.includes(i.id));
+    view.innerHTML = `<section class="section"><h2 class="gold-text">★ المفضلة</h2>${
+      favItems.length
+        ? `<div class="grid">${favItems.map(itemCard).join("")}</div>`
+        : `<div class="box center"><p class="usd">لم تضف أي منتج للمفضلة بعد. اضغط على ★ فوق أي منتج.</p></div>`
+    }</section>`;
+    return;
+  }
+  const tiles=cat?"":`<div class="cats">${cats.map(c=>`<a class="cat" href="#cat/${c.id}">${art(c.art)}<span>${c.name}</span></a>`).join("")}</div>`;
+  view.innerHTML=tiles+catsFor(cat,cats).map(c=>section(c,items.filter(i=>i.cat===c.id))).join("");
+}
+const field=(id,text,attrs="")=>`<div><label for="${id}">${text}</label><input id="${id}" ${attrs}></div>`;
+function checkout(i){
+  if(i.contactOnly){
+    return `<div class="stack">
+      <div class="head"><h2 class="gold-text">${i.name}</h2><a class="btn btn-small" href="#cat/${i.cat}">رجوع</a></div>
+      <div class="box center stack">
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد "+i.name)}">تواصل واستلم رقمك</a>
+      </div>
+    </div>`;
+  }
+  const paid=!!i.usd;
+  return `<div class="stack">
+  <div class="head"><h2 class="gold-text">${paid?"الدفع":"طلب حجز"}</h2><a class="btn btn-small" href="#cat/${i.cat}">رجوع</a></div>
+  <div class="box center stack"><h2>${i.name}</h2>
+  ${i.noteBadge?`<p class="notice">${i.noteBadge}</p>`:""}
+  ${paid&&!i.boost?`<div class="qty"><span>الكمية</span><div><button type="button" aria-label="إنقاص" onclick="setQty(-1)">−</button><strong id="qty">1</strong><button type="button" aria-label="زيادة" onclick="setQty(1)">+</button></div></div>`:""}
+  ${paid?`<div><p>المبلغ المطلوب (ليرة سورية جديدة)</p><div id="total">${priceHtml(i.usd)}</div></div>`:""}</div>
+  ${paid?`<div class="box stack"><h3>1) حوّل المبلغ على شيفرة شام كاش</h3><p class="wallet">${CONFIG.wallet}</p><button type="button" class="btn btn-gold" onclick="copyWallet(this)">نسخ الشيفرة</button></div>`:""}
+  <form class="box stack" onsubmit="sendOrder(event)" novalidate>
+    <h3>${paid?"2) بعد التحويل اكتب بياناتك":"اكتب بياناتك"}</h3>
+    ${field("cname","الاسم *",'autocomplete="name"')}
+    ${field("phone","رقم واتساب شغّال *",'type="tel" dir="ltr"')}
+    ${i.boost?field("targetUrl","رابط الحساب أو المنشور *",'type="url" dir="ltr" placeholder="https://..."'):""}
+    ${i.game?field("player","ID اللاعب *",'dir="ltr" inputmode="numeric"'):""}
+    ${paid?field("ref","رقم عملية التحويل (أو ارفق صورة الإثبات)",'dir="ltr"'):field("details",(i.field||"المطلوب")+" *")}
+    ${paid?`<div><label for="proof">صورة إثبات الدفع (اختياري)</label><input id="proof" type="file" accept="image/*" onchange="onProofChange(this)"><img id="proofPreview" class="proof-preview" alt="معاينة إثبات الدفع" hidden></div>`:""}
+    <div><label for="note">ملاحظة (اختياري)</label><textarea id="note" rows="3" maxlength="500"></textarea></div>
+    <p class="notice">ضمان صقر ستور: في حال تم إرسال مبلغ ناقص سيتم إرجاع الأموال إليك، وفي حال واجهت أي مشكلة في تنفيذ الطلب سيتم إرجاع الأموال.</p>
+    <p class="error" id="formError" role="alert"></p>
+    <button class="btn btn-gold" id="sendBtn">${paid?"دفعت — أرسل الطلب":"أرسل طلب الحجز"}</button>
+  </form></div>`;
+}
+function setQty(d){qty=Math.min(20,Math.max(1,qty+d));$("qty").textContent=qty;$("total").innerHTML=priceHtml(current.usd,qty)}
+function onProofChange(input){
+  const f=input.files&&input.files[0];
+  if(!f){proofData="";$("proofPreview").hidden=true;return}
+  const reader=new FileReader();
+  reader.onload=()=>{proofData=String(reader.result||"");const img=$("proofPreview");img.src=proofData;img.hidden=false};
+  reader.readAsDataURL(f);
+}
+async function copyWallet(b){
+  try{await navigator.clipboard.writeText(CONFIG.wallet)}
+  catch{const t=document.createElement("textarea");t.value=CONFIG.wallet;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
+  b.textContent="تم النسخ";
+}
+async function sendOrder(e){
+  e.preventDefault();
+  const i=current, paid=!!i.usd, val=id=>$(id)?latin($(id).value):"";
+  const finalQty=i.boost?(i.qtyFixed||1):qty;
+  const o={item:i.id,qty:finalQty,name:val("cname"),phone:phoneClean(val("phone")),targetUrl:val("targetUrl"),player:val("player"),ref:val("ref"),details:val("details"),note:val("note"),hasProof:Boolean(proofData)};
+  const problem=o.name.length<2?"اكتب اسمك."
+    :!validPhone(o.phone)?"اكتب رقم واتساب صحيح."
+    :$("targetUrl")&&!/^https?:\/\/.+/i.test(o.targetUrl)?"اكتب رابط الحساب أو المنشور بشكل صحيح."
+    :$("player")&&!/^\d{5,20}$/.test(o.player)?"اكتب ID اللاعب (أرقام فقط)."
+    :(paid&&o.ref.length<3&&!o.hasProof)?"اكتب رقم عملية التحويل أو ارفق صورة إثبات الدفع."
+    :$("details")&&!o.details?"اكتب المطلوب.":"";
+  $("formError").textContent=problem;
+  if(problem)return;
+  const btn=$("sendBtn"), form=btn.form, text=btn.textContent;
+  btn.disabled=true;btn.textContent="جارٍ الإرسال...";
+  let sent=false;
+  const totalUsd=paid?Number((i.usd*(i.boost?1:qty)).toFixed(2)):0;
+  const summary=[`${i.name} × ${finalQty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
+
+  if(CONFIG.orderUrl){
+    try{const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});if(wr.ok)sent=true}catch{}
+  }
+  if(!sent && CONFIG.supabaseKey){
+    try{
+      const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/orders`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Prefer":"return=minimal",apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey},
+        body:JSON.stringify({user_id:o.phone||"guest",total:totalUsd,status:summary})
+      });
+      sent=r.ok;
+    }catch{}
+  }
+  if(sent){form.innerHTML=`<h2 class="center gold-text">وصلنا طلبك</h2><p class="center">${paid?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك قريباً"}</p><p class="notice center">ضمان صقر ستور: في حال إرسال مبلغ ناقص أو وجود أي مشكلة في التنفيذ يتم إرجاع الأموال.</p><a class="btn btn-gold" href="#">الرئيسية</a>`;return}
+  const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name} × ${finalQty}`,paid&&`المبلغ: ${syp(totalUsd)} ($${totalUsd.toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
+  btn.disabled=false;btn.textContent=text;
+  $("formError").innerHTML=`تعذّر الإرسال التلقائي. <a class="btn" target="_blank" rel="noopener" href="${waLink(msg)}">أرسل الطلب على واتساب</a>`;
+}
+
+async function loadRemoteConfig(){
+  if(!CONFIG.supabaseKey)return;
+  try{
+    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/price_overrides?select=item_id,usd_price`,{headers:{apikey:CONFIG.supabaseKey}});
+    if(r.ok){
+      const rows=await r.json();
+      if(Array.isArray(rows)){
+        botControl.priceOverrides=botControl.priceOverrides||{};
+        for(const row of rows){
+          if(row&&row.item_id&&Number(row.usd_price)>0)botControl.priceOverrides[row.item_id]=Number(row.usd_price);
+        }
+        store.set("saqr_bot_config",botControl);
+        route();
+      }
+    }
+  }catch{}
+}
+async function loadStoreSettings(){
+  if(!CONFIG.supabaseKey)return;
+  try{
+    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/store_settings?id=eq.1&select=*`,{headers:{apikey:CONFIG.supabaseKey}});
+    const s=(await r.json())?.[0];
+    if(s&&s.is_open===false){$("closedTitle").textContent=s.closed_message||"الموقع مغلق حالياً";$("closedHours").textContent=`نفتح من الساعة ${s.open_time} إلى ${s.close_time}`;$("closed").hidden=false}
+  }catch{}
+}
+
+$("scenery").innerHTML=`<g fill="none" stroke="#fff" stroke-width="1.5"><path d="M0 390L130 250L200 330L290 210L430 390M370 320L520 180L610 300L680 240L800 370"/><path d="M0 420Q200 370 400 420T800 410M0 460Q220 430 420 465T800 450M260 500Q330 450 400 440T470 410"/>${[30,70,110,690,735,775].map((x,n)=>{const h=70+n%3*22;return `<path d="M${x} 450V${450-h}M${x-20} ${450-h*.3}L${x} ${450-h*.65}L${x+20} ${450-h*.3}M${x-16} ${450-h*.65}L${x} ${450-h}L${x+16} ${450-h*.65}"/>`}).join("")}<circle cx="650" cy="90" r="34"/></g>`;
+buildLion();
+$("logo").innerHTML=$("lion").innerHTML.replace(/ (class|style|pathLength)="[^"]*"/g,m=>m.includes("dot")?m:"");
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=waLink());
+updateFavCount();
+window.addEventListener("hashchange",()=>{$("search").value="";route()});
+window.addEventListener("scroll",()=>$("up").hidden=!introDone||scrollY<400);
+route();
+loadStoreSettings();
+loadRemoteConfig();
+setTimeout(finishIntro, 3200);
+</script>
+</body>
+</html>
