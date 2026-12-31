@@ -3,7 +3,7 @@
 <meta name="google-site-verification" content="sroatnwLyzFL2YMukwivkWmLDTSgVzJ7_XVeWi1SiB4" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، رشق فيسبوك وإنستغرام، اشتراكات الذكاء الاصطناعي، وأرقام واتساب وهمية.">
+<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، رشق إنستغرام وفيسبوك، اشتراك ChatGPT، وأرقام واتساب وتلغرام.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="صقر ستور | متجر رقمي">
@@ -124,7 +124,7 @@ header .search{margin:10px 0 8px;padding:10px 14px}
       <a class="row" href="#"><svg class="logo" id="logo" viewBox="0 0 400 400" aria-hidden="true"></svg><span class="brand gold-text">صقر ستور</span></a>
       <button class="burger" aria-label="القائمة" onclick="menu(true)"><i></i><i></i><i></i></button>
     </div>
-    <input class="search" id="search" type="search" placeholder="ابحث عن لعبة أو رشق أو اشتراك..." aria-label="بحث" oninput="search(this.value)">
+    <input class="search" id="search" type="search" placeholder="ابحث عن شدات، رشق، ChatGPT، أرقام..." aria-label="بحث" oninput="search(this.value)">
     <nav class="chips" id="chips"></nav>
   </div></header>
   <main class="wrap" id="view"></main>
@@ -143,10 +143,33 @@ const CONFIG = {
   whatsapp: "79964508450",
   supabaseUrl: "https://hzvlihhkoyancsjrpwbd.supabase.co",
   supabaseKey: "sb_publishable_-6PnK32ZaEmbXQK9Rbzf6Q_nYqNnxVA",
-  orderUrl: "" // ضع رابط Webhook / Worker للبوت هنا للإرسال المباشر
+  orderUrl: ""
 };
 
 const BOOST_TIERS = [100,200,300,400,1000,3000,4000,5000,6000,7000,8000,9000,10000];
+const IG_SERVICES = [
+  ["ig-repost","إعادة نشر (Repost) إنستغرام سريع",0.88*4,"ضمان سريع"],
+  ["ig-shares","مشاركات إنستغرام جودة عالية",0.18*4,"جودة عالية"],
+  ["ig-save","حفظ (Save) منشورات إنستغرام بدون انخفاض",0.18*4,"بدون انخفاض"],
+  ["ig-story-views","مشاهدات ستوري إنستغرام جميع القصص فوري",0.265*4,"بدء فوري"],
+  ["ig-story-likes","لايكات ستوري إنستغرام بدء فوري",0.48*4,"بدء فوري"],
+  ["ig-shares-life","مشاركات إنستغرام فوري ضمان مدى الحياة",0.18*4,"ضمان مدى الحياة"],
+  ["ig-real-365","متابعين إنستغرام حقيقيين ضمان 365 يوم",1.08*4,"ضمان 365 يوم"],
+  ["ig-reels-likes","لايكات ريلز ومنشورات إنستغرام حقيقي",0.38*4,"حقيقي"],
+  ["ig-old-instant","متابعين إنستغرام حسابات قديمة فوري",1.08*4,"فوري"],
+  ["ig-old-365","متابعين إنستغرام حسابات قديمة ضمان 365 يوم",1.38*4,"ضمان 365 يوم"]
+];
+const FB_SERVICES = [
+  ["fb-followers","متابعين فيسبوك ملفات شخصية وصفحات",1.2*4,"ملفات وصفحات"],
+  ["fb-views","مشاهدات فيديوهات وريلز فيسبوك",0.18*4,"فيديوهات وريلز"],
+  ["fb-angry","تفاعلات منشورات فيسبوك غاضب 😡",0.58*4,"تفاعل غاضب"],
+  ["fb-sad","تفاعلات منشورات فيسبوك حزين 😢",0.58*4,"تفاعل حزين"],
+  ["fb-haha","تفاعلات منشورات فيسبوك هاها 😂",0.58*4,"تفاعل هاها"],
+  ["fb-wow","تفاعلات منشورات فيسبوك واو 😮",0.58*4,"تفاعل واو"],
+  ["fb-care","تفاعلات منشورات فيسبوك أدعمه 🤗",0.68*4,"تفاعل أدعمه"],
+  ["fb-love","تفاعلات منشورات فيسبوك حب ❤️",0.58*4,"تفاعل حب"]
+];
+
 const BASE_ITEMS = [
   // الألعاب (شدات ببجي + جواهر فري فاير فقط)
   {"id":"uc-60","name":"60 شدة","cat":"pubg","art":["uc",1],"game":true,"usd":1.15},
@@ -163,22 +186,24 @@ const BASE_ITEMS = [
   {"id":"ff-1060","name":"1060 جوهرة","cat":"ff","art":["gem",5],"game":true,"usd":10.8},
   {"id":"ff-2180","name":"2180 جوهرة","cat":"ff","art":["gem",6],"game":true,"usd":21.6},
 
-  // الاشتراكات (ChatGPT و Gemini فقط)
+  // الاشتراكات (ChatGPT فقط)
   {"id":"chatgpt-month","name":"ChatGPT شهر","cat":"subs","art":["ai"],"usd":32},
-  {"id":"gemini-month","name":"Gemini شهر","cat":"subs","art":["ai"],"usd":32},
 
-  // رشق فيسبوك وإنستغرام (متابعين حقيقيين + لايكات + مشاهدات، أسعار مضاعفة 4x)
-  ...BOOST_TIERS.map(n=>({"id":`fb-followers-${n}`,"name":`متابعين حقيقيين فيسبوك ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*2.4*4).toFixed(2))})),
-  ...BOOST_TIERS.map(n=>({"id":`fb-likes-${n}`,"name":`لايكات فيسبوك ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*1.2*4).toFixed(2))})),
-  ...BOOST_TIERS.map(n=>({"id":`fb-views-${n}`,"name":`مشاهدات فيسبوك ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*0.8*4).toFixed(2))})),
-  ...BOOST_TIERS.map(n=>({"id":`ig-followers-${n}`,"name":`متابعين حقيقيين إنستغرام ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*2.6*4).toFixed(2))})),
-  ...BOOST_TIERS.map(n=>({"id":`ig-likes-${n}`,"name":`لايكات إنستغرام ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*1.1*4).toFixed(2))})),
-  ...BOOST_TIERS.map(n=>({"id":`ig-views-${n}`,"name":`مشاهدات إنستغرام ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*0.75*4).toFixed(2))})),
+  // رشق إنستغرام أولاً (من الفيديو + 4x)
+  ...IG_SERVICES.flatMap(([k,label,ratePerK,note])=>
+    BOOST_TIERS.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
+  ),
 
-  // أرقام واتساب وهمية (من دون ضمان ومن دون شريحة)
-  {"id":"wa-num-us","name":"رقم واتساب وهمي أمريكي","cat":"numbers","art":["num"],"usd":6,"noteBadge":"من دون ضمان — من دون شريحة"},
-  {"id":"wa-num-ru","name":"رقم واتساب وهمي روسي","cat":"numbers","art":["num"],"usd":5,"noteBadge":"من دون ضمان — من دون شريحة"},
-  {"id":"wa-num-id","name":"رقم واتساب وهمي إندونيسي","cat":"numbers","art":["num"],"usd":4,"noteBadge":"من دون ضمان — من دون شريحة"},
+  // رشق فيسبوك (من الفيديو + 4x)
+  ...FB_SERVICES.flatMap(([k,label,ratePerK,note])=>
+    BOOST_TIERS.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
+  ),
+
+  // أرقام واتساب فيك (بدون سعر، بدون شام كاش، تواصل واتساب أولاً ثم الدفع)
+  {"id":"wa-fake","name":"رقم واتساب فيك","cat":"numbers","art":["num"],"contactOnly":true,"noteBadge":"بدون ضمان — بدون شريحة — استلم أولاً ثم ادفع"},
+
+  // أرقام تلغرام
+  {"id":"tg-num","name":"رقم تلغرام","cat":"telegram_nums","art":["tg"],"contactOnly":true,"noteBadge":"تواصل واتساب أولاً — استلم ثم ادفع"},
 
   // حجز موقع / تطبيق / بوت
   {"id":"bk-app","name":"حجز تطبيق أندرويد","cat":"build","art":["app"],"field":"اسم التطبيق والمزايا"},
@@ -189,13 +214,14 @@ const BASE_ITEMS = [
 const BASE_CATS = [
   {id:"pubg",name:"شدات ببجي",art:["uc",3]},
   {id:"ff",name:"فري فاير",art:["gem",3]},
-  {id:"social",name:"الرشق",art:["fb"]},
+  {id:"social",name:"الرشق",art:["instagram"]},
   {id:"subs",name:"الاشتراكات",art:["ai"]},
   {id:"numbers",name:"أرقام واتساب",art:["num"]},
+  {id:"telegram_nums",name:"أرقام تلغرام",art:["tg"]},
   {id:"build",name:"حجز موقع / بوت",art:["bot"]},
   {id:"apps",name:"التطبيقات",art:["app"],emptyNote:"القسم فارغ حالياً."}
 ];
-const CHIPS=[["","الرئيسية"],["games","الألعاب"],["social","الرشق"],["subs","الاشتراكات"],["numbers","الأرقام"],["build","الحجز"],["apps","التطبيقات"]];
+const CHIPS=[["","الرئيسية"],["games","الألعاب"],["social","الرشق"],["subs","الاشتراكات"],["numbers","أرقام واتساب"],["telegram_nums","أرقام تلغرام"],["build","الحجز"],["apps","التطبيقات"]];
 
 function art([type,n=1]){
   const O="#ff8c1a",D="#7a3d00";
@@ -209,8 +235,9 @@ function art([type,n=1]){
     s=[[100,74,1.2],[38,98,.65],[163,94,.7],[46,40,.5],[156,38,.45],[70,122,.35],[134,122,.35]].slice(0,n).reverse().map(p=>gem(...p)).join("");
   }else{
     const P={
-      fb:`<path d="M126 32h-16c-14 0-24 10-24 24v16H68v22h18v44h24V94h18l4-22h-22V58c0-4 3-7 7-7h15z"/>`,
       instagram:`<rect x="52" y="24" width="96" height="96" rx="26"/><circle cx="100" cy="72" r="24"/><circle cx="130" cy="44" r="5" fill="${O}" stroke="none"/>`,
+      fb:`<path d="M126 32h-16c-14 0-24 10-24 24v16H68v22h18v44h24V94h18l4-22h-22V58c0-4 3-7 7-7h15z"/>`,
+      tg:`<path d="M156 32L36 80l36 14 14 42 22-24 34 26z"/><path d="M72 94l84-62"/>`,
       ai:`<rect x="64" y="40" width="72" height="72" rx="16"/><path d="M84 40V20M116 40V20M84 112v20M116 112v20M64 60H42M64 92H42M136 60h22M136 92h22M84 90q16 12 32 0M86 66h.1M114 66h.1"/>`,
       bot:`<rect x="56" y="34" width="88" height="76" rx="18"/><path d="M100 14v20M78 68h.1M122 68h.1M78 90h44"/>`,
       web:`<rect x="34" y="28" width="132" height="98" rx="10"/><path d="M34 52h132M52 70h96v18H52zM52 100h26v14H52zM87 100h26v14H87zM122 100h26v14h-26z"/>`,
@@ -261,7 +288,6 @@ const validPhone=s=>/^\+?\d{8,15}$/.test(s);
 const syp=u=>Math.round(u*CONFIG.usdRate).toLocaleString("en-US")+" ل.س";
 const waLink=t=>`https://wa.me/${CONFIG.whatsapp}${t?"?text="+encodeURIComponent(t):""}`;
 
-/* تحكم كامل من البوت عبر localStorage أو Supabase */
 let botControl = store.get("saqr_bot_config") || {
   hiddenCats: [],
   hiddenItems: [],
@@ -299,14 +325,19 @@ function menu(open){
 }
 
 const priceHtml=(u,q=1)=>`<div class="price">${syp(u*q)}</div><div class="usd">$${(u*q).toFixed(2)}</div>`;
-const itemCard=i=>`<article class="item">${art(i.art)}<div class="info"><h3>${i.name}</h3>
+const itemCard=i=>{
+  const actionBtn = i.contactOnly
+    ? `<a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد طلب: "+i.name)}">تواصل واتساب</a>`
+    : `<a class="btn btn-gold" href="#buy/${i.id}">اشتري</a>`;
+  return `<article class="item">${art(i.art)}<div class="info"><h3>${i.name}</h3>
   ${i.noteBadge?`<div class="usd" style="color:var(--gold)">${i.noteBadge}</div>`:""}
-  ${i.usd?priceHtml(i.usd):`<div class="usd">السعر حسب الطلب</div>`}
-  <a class="btn btn-gold" href="#buy/${i.id}">اشتري</a></div></article>`;
+  ${i.contactOnly?`<div class="usd">استلم أولاً ثم ادفع</div>`:(i.usd?priceHtml(i.usd):`<div class="usd">السعر حسب الطلب</div>`)}
+  ${actionBtn}</div></article>`;
+};
 const section=(c,list)=>list.length
   ?`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="grid">${list.map(itemCard).join("")}</div></section>`
   :`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="box center"><p class="usd">${c.emptyNote||"لا توجد منتجات حالياً."}</p></div></section>`;
-const norm=s=>latin(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const norm=s=>latin(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/شدات/g,"شده");
 const catsFor=(id,cats)=>{
   if(id==="games")return cats.filter(c=>["pubg","ff"].includes(c.id));
   if(id)return cats.filter(c=>c.id===id);
@@ -315,7 +346,7 @@ const catsFor=(id,cats)=>{
 function search(q){
   const n=norm(q), cats=getCats(), items=getItems();
   if(!n){route();return}
-  $("view").innerHTML=cats.map(c=>section(c,items.filter(i=>i.cat===c.id&&norm(i.name+" "+c.name).includes(n)))).join("")||'<p class="center">لا يوجد منتج بهذا الاسم.</p>';
+  $("view").innerHTML=cats.map(c=>section(c,items.filter(i=>i.cat===c.id&&norm(i.name+" "+c.name+" "+(i.noteBadge||"")).includes(n)))).join("")||'<p class="center">لا يوجد منتج بهذا الاسم.</p>';
 }
 function route(){
   const [page,id]=location.hash.slice(1).split("/"), view=$("view");
@@ -329,6 +360,15 @@ function route(){
 }
 const field=(id,text,attrs="")=>`<div><label for="${id}">${text}</label><input id="${id}" ${attrs}></div>`;
 function checkout(i){
+  if(i.contactOnly){
+    return `<div class="stack">
+      <div class="head"><h2 class="gold-text">${i.name}</h2><a class="btn btn-small" href="#cat/${i.cat}">رجوع</a></div>
+      <div class="box center stack">
+        <p class="notice">${i.noteBadge||"استلم أولاً ثم ادفع"}</p>
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد "+i.name)}">تواصل عبر واتساب</a>
+      </div>
+    </div>`;
+  }
   const paid=!!i.usd;
   return `<div class="stack">
   <div class="head"><h2 class="gold-text">${paid?"الدفع":"طلب حجز"}</h2><a class="btn btn-small" href="#cat/${i.cat}">رجوع</a></div>
@@ -384,10 +424,7 @@ async function sendOrder(e){
   const summary=[`${i.name} × ${finalQty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
 
   if(CONFIG.orderUrl){
-    try{
-      const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});
-      if(wr.ok)sent=true;
-    }catch{}
+    try{const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});if(wr.ok)sent=true}catch{}
   }
   if(!sent && CONFIG.supabaseKey){
     try{
