@@ -69,7 +69,7 @@ header{position:sticky;top:0;z-index:40;background:#000;border-bottom:2px solid 
 .drawer .btn{justify-content:flex-start}
 .drawer small{color:var(--gold);font-size:.95rem;margin-top:8px}
 
-main{padding:18px 0 60px}
+main{padding:18px 0 90px}
 .search{margin-bottom:16px}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:26px}
 .cat{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#000;text-align:center;font-size:clamp(.82rem,3.6vw,1.05rem);font-weight:900}
@@ -104,9 +104,15 @@ header .search{margin:10px 0 8px;padding:10px 14px}
 .item .usd{font-size:.75rem}
 .item .info{padding:2px 5px 8px;gap:3px;flex:1}
 .item .btn{min-height:40px;padding:4px;font-size:clamp(.85rem,3.6vw,1rem);border-radius:11px}
-.up{position:fixed;right:16px;bottom:18px;z-index:80;width:48px;height:48px;border-radius:50%;background:#000;border:2px solid var(--gold);font-size:1.4rem}
-.wa-fab{position:fixed;left:16px;bottom:18px;z-index:250;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.45);border:2px solid #fff}
+.up{position:fixed;right:16px;bottom:84px;z-index:80;width:48px;height:48px;border-radius:50%;background:#000;border:2px solid var(--gold);font-size:1.4rem}
+.wa-fab{position:fixed;left:16px;bottom:84px;z-index:250;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.45);border:2px solid #fff}
 .wa-fab svg{width:28px;height:28px;fill:#fff}
+
+.wa-toast{position:fixed;left:12px;right:12px;bottom:14px;z-index:260;background:rgba(0,0,0,.96);border:2px solid var(--gold);border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 26px rgba(0,0,0,.65)}
+.wa-toast span{font-size:.92rem;color:#ffe2c2;line-height:1.4}
+.wa-toast-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.wa-toast-btn{background:var(--gold-grad);color:#000;font-weight:900;border:none;border-radius:10px;padding:7px 12px;font-size:.88rem;white-space:nowrap}
+.wa-toast-x{background:#000;color:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -120,6 +126,15 @@ header .search{margin:10px 0 8px;padding:10px 14px}
 
 <div id="closed" class="screen" hidden style="z-index:200">
   <div class="card-auth box stack center"><h2 id="closedTitle">الموقع مغلق حالياً</h2><p id="closedHours"></p><a class="btn btn-gold" data-wa target="_blank" rel="noopener">تواصل عبر واتساب</a></div>
+</div>
+
+<div id="updateModal" class="screen" hidden style="z-index:270">
+  <div class="card-auth box stack center">
+    <h2 class="gold-text">تحديث جديد للتطبيق</h2>
+    <p id="updateText"></p>
+    <a class="btn btn-gold" id="updateLink" target="_blank" rel="noopener">تحميل التحديث</a>
+    <button type="button" class="btn" id="updateLaterBtn" onclick="$('updateModal').hidden=true">لاحقاً</button>
+  </div>
 </div>
 
 <div id="store">
@@ -141,6 +156,15 @@ header .search{margin:10px 0 8px;padding:10px 14px}
 <a class="wa-fab" id="waFab" data-wa target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg>
 </a>
+
+<div class="wa-toast" id="waToast" role="status" aria-live="polite" hidden>
+  <span>انضم إلى قناة صقر ستور على واتساب لمتابعة العروض والتحديثات.</span>
+  <div class="wa-toast-actions">
+    <a class="wa-toast-btn" href="https://whatsapp.com/channel/0029Vb7hxvzI7BeA2X3S9O0q" target="_blank" rel="noopener">انضم</a>
+    <button type="button" class="wa-toast-x" aria-label="إغلاق" onclick="$('waToast').hidden=true">✕</button>
+  </div>
+</div>
+
 <div class="shade" id="shade" hidden onclick="if(event.target===this)menu(false)"><nav class="drawer" id="drawer"></nav></div>
 
 <script>
@@ -148,9 +172,11 @@ const CONFIG = {
   usdRate: 143,
   wallet: "0c238e5b01035e62fb44ff811078e433",
   whatsapp: "79964508450",
+  waChannel: "https://whatsapp.com/channel/0029Vb7hxvzI7BeA2X3S9O0q",
   supabaseUrl: "https://hzvlihhkoyancsjrpwbd.supabase.co",
   supabaseKey: "sb_publishable_-6PnK32ZaEmbXQK9Rbzf6Q_nYqNnxVA",
-  orderUrl: ""
+  orderUrl: "",
+  appVersionCode: 1
 };
 
 const BOOST_TIERS = [100,500,1000,3000,5000,10000];
@@ -326,7 +352,7 @@ function getItems(){
     });
 }
 
-let current=null, qty=1, proofData="", introDone=false;
+let current=null, qty=1, proofData="", proofFile=null, introDone=false;
 
 function finishIntro(){
   if(introDone) return;
@@ -337,6 +363,7 @@ function finishIntro(){
     setTimeout(()=>{intro.hidden=true;},450);
   }
   if($("waFab")) $("waFab").hidden = false;
+  if($("waToast")) $("waToast").hidden = false;
 }
 
 function menu(open){
@@ -349,6 +376,7 @@ function menu(open){
     <a class="btn" href="#fav" onclick="menu(false)">★ المفضلة (${favs.length})</a>
     ${cats.map(c=>`<a class="btn" href="#cat/${c.id}" onclick="menu(false)">${c.name}</a>`).join("")}
     <small>التواصل</small>
+    <a class="btn" target="_blank" rel="noopener" href="${CONFIG.waChannel}">قناة واتساب</a>
     <a class="btn" target="_blank" rel="noopener" href="${waLink()}">تواصل معنا واتساب</a>`;
 }
 
@@ -387,7 +415,7 @@ function route(){
   const cat=!isFavPage&&page==="cat"?id:"";
   window.scrollTo(0,0);
   $("chips").innerHTML=CHIPS.map(([c,t])=>`<a class="${!item&&((isFavPage&&c==="fav")||(!isFavPage&&c===cat))?"on":""}" href="#${c?(c==="fav"?"fav":"cat/"+c):""}">${t}</a>`).join("");
-  if(item){current=item;qty=1;proofData="";view.innerHTML=checkout(item);return}
+  if(item){current=item;qty=1;proofData="";proofFile=null;view.innerHTML=checkout(item);return}
   if(isFavPage){
     const favItems = items.filter(i=>favs.includes(i.id));
     view.innerHTML = `<section class="section"><h2 class="gold-text">★ المفضلة</h2>${
@@ -435,6 +463,7 @@ function checkout(i){
 function setQty(d){qty=Math.min(20,Math.max(1,qty+d));$("qty").textContent=qty;$("total").innerHTML=priceHtml(current.usd,qty)}
 function onProofChange(input){
   const f=input.files&&input.files[0];
+  proofFile=f||null;
   if(!f){proofData="";$("proofPreview").hidden=true;return}
   const reader=new FileReader();
   reader.onload=()=>{proofData=String(reader.result||"");const img=$("proofPreview");img.src=proofData;img.hidden=false};
@@ -445,11 +474,31 @@ async function copyWallet(b){
   catch{const t=document.createElement("textarea");t.value=CONFIG.wallet;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
   b.textContent="تم النسخ";
 }
+async function uploadProofToStorage(){
+  if(!proofFile || !CONFIG.supabaseKey) return "";
+  try{
+    const ext=(proofFile.type&&proofFile.type.split("/")[1])||"jpg";
+    const fileName=`proof_${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
+    const up=await fetch(`${CONFIG.supabaseUrl}/storage/v1/object/proofs/${fileName}`,{
+      method:"POST",
+      headers:{
+        apikey:CONFIG.supabaseKey,
+        Authorization:"Bearer "+CONFIG.supabaseKey,
+        "Content-Type":proofFile.type||"image/jpeg"
+      },
+      body:proofFile
+    });
+    if(up.ok){
+      return `${CONFIG.supabaseUrl}/storage/v1/object/public/proofs/${fileName}`;
+    }
+  }catch{}
+  return "";
+}
 async function sendOrder(e){
   e.preventDefault();
   const i=current, paid=!!i.usd, val=id=>$(id)?latin($(id).value):"";
   const finalQty=i.boost?(i.qtyFixed||1):qty;
-  const o={item:i.id,qty:finalQty,name:val("cname"),phone:phoneClean(val("phone")),targetUrl:val("targetUrl"),player:val("player"),ref:val("ref"),details:val("details"),note:val("note"),hasProof:Boolean(proofData)};
+  const o={item:i.id,qty:finalQty,name:val("cname"),phone:phoneClean(val("phone")),targetUrl:val("targetUrl"),player:val("player"),ref:val("ref"),details:val("details"),note:val("note"),hasProof:Boolean(proofFile||proofData)};
   const problem=o.name.length<2?"اكتب اسمك."
     :!validPhone(o.phone)?"اكتب رقم واتساب صحيح."
     :$("targetUrl")&&!/^https?:\/\/.+/i.test(o.targetUrl)?"اكتب رابط الحساب أو المنشور بشكل صحيح."
@@ -463,7 +512,7 @@ async function sendOrder(e){
   let sent=false;
   let debugErr="";
   const totalUsd=paid?Number((i.usd*(i.boost?1:qty)).toFixed(2)):0;
-  const summary=[`${i.name} × ${finalQty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
+  const proofUrl=paid&&o.hasProof?await uploadProofToStorage():"";
 
   const catObj=getCats().find(c=>c.id===i.cat);
   const categoryLabel=catObj?catObj.name:(i.cat||"عام");
@@ -474,12 +523,12 @@ async function sendOrder(e){
     o.targetUrl&&`الرابط: ${o.targetUrl}`,
     o.ref&&`حوالة: ${o.ref}`,
     o.details&&`التفاصيل: ${o.details}`,
-    o.hasProof&&"مرفق: صورة إثبات دفع"
+    proofUrl?`صورة الإثبات: ${proofUrl}`:(o.hasProof&&"مرفق: صورة إثبات دفع")
   ].filter(Boolean).join(" | ");
   const notesText=[`الكمية: ${finalQty}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
 
   if(CONFIG.orderUrl){
-    try{const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});if(wr.ok)sent=true}catch(err){debugErr=err?.message||String(err)}
+    try{const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,proofUrl,proofData:proofData||null})});if(wr.ok)sent=true}catch(err){debugErr=err?.message||String(err)}
   }
   if(!sent && CONFIG.supabaseKey){
     try{
@@ -513,34 +562,92 @@ async function sendOrder(e){
     }
   }
   if(sent){form.innerHTML=`<h2 class="center gold-text">وصلنا طلبك</h2><p class="center">${paid?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك قريباً"}</p><p class="notice center">ضمان صقر ستور: في حال إرسال مبلغ ناقص أو وجود أي مشكلة في التنفيذ يتم إرجاع الأموال.</p><a class="btn btn-gold" href="#">الرئيسية</a>`;return}
-  const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name} × ${finalQty}`,paid&&`المبلغ: ${syp(totalUsd)} ($${totalUsd.toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
+  const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name} × ${finalQty}`,paid&&`المبلغ: ${syp(totalUsd)} ($${totalUsd.toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,proofUrl?`صورة الإثبات: ${proofUrl}`:(o.hasProof&&"مرفق: صورة إثبات دفع"),o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
   btn.disabled=false;btn.textContent=text;
   $("formError").innerHTML=`تعذّر الإرسال التلقائي${debugErr?` (${debugErr})`:""}. <a class="btn" target="_blank" rel="noopener" href="${waLink(msg)}">أرسل الطلب على واتساب</a>`;
 }
 
 async function loadRemoteConfig(){
   if(!CONFIG.supabaseKey)return;
+  const headers={apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey};
   try{
-    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/price_overrides?select=item_id,usd_price`,{headers:{apikey:CONFIG.supabaseKey}});
+    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/price_overrides?select=item_id,usd_price`,{headers});
     if(r.ok){
       const rows=await r.json();
       if(Array.isArray(rows)){
-        botControl.priceOverrides=botControl.priceOverrides||{};
+        botControl.priceOverrides={};
         for(const row of rows){
           if(row&&row.item_id&&Number(row.usd_price)>0)botControl.priceOverrides[row.item_id]=Number(row.usd_price);
         }
-        store.set("saqr_bot_config",botControl);
-        route();
       }
     }
   }catch{}
+
+  try{
+    const pr=await fetch(`${CONFIG.supabaseUrl}/rest/v1/products?select=id,name,category,usd_price,is_active`,{headers});
+    if(pr.ok){
+      const rows=await pr.json();
+      if(Array.isArray(rows)){
+        const baseIds=new Set(BASE_ITEMS.map(x=>String(x.id)));
+        const hidden=new Set();
+        const extra=[];
+        for(const row of rows){
+          if(!row||!row.id)continue;
+          const id=String(row.id);
+          if(row.is_active===false)hidden.add(id);
+          const usd=Number(row.usd_price||0);
+          if(usd>0)botControl.priceOverrides[id]=usd;
+          if(!baseIds.has(id)&&row.name&&row.is_active!==false){
+            extra.push({id,name:String(row.name),cat:String(row.category||"apps"),art:["app"],usd:usd||1});
+          }
+        }
+        botControl.hiddenItems=Array.from(hidden);
+        botControl.extraItems=extra;
+      }
+    }
+  }catch{}
+
+  store.set("saqr_bot_config",botControl);
+  route();
 }
+
 async function loadStoreSettings(){
   if(!CONFIG.supabaseKey)return;
   try{
-    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/store_settings?id=eq.1&select=*`,{headers:{apikey:CONFIG.supabaseKey}});
+    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/store_settings?id=eq.1&select=*`,{
+      headers:{apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey}
+    });
     const s=(await r.json())?.[0];
-    if(s&&s.is_open===false){$("closedTitle").textContent=s.closed_message||"الموقع مغلق حالياً";$("closedHours").textContent=`نفتح من الساعة ${s.open_time} إلى ${s.close_time}`;$("closed").hidden=false}
+    if(!s)return;
+    if(s.shamcash_account){
+      CONFIG.wallet=String(s.shamcash_account).trim();
+      const wEl=document.querySelector(".wallet");
+      if(wEl)wEl.textContent=CONFIG.wallet;
+    }
+    if(s.is_open===false){
+      $("closedTitle").textContent=s.closed_message||"الموقع مغلق حالياً";
+      $("closedHours").textContent=`نفتح من الساعة ${s.open_time||"09:00"} إلى ${s.close_time||"23:00"}`;
+      $("closed").hidden=false;
+    }else{
+      $("closed").hidden=true;
+    }
+  }catch{}
+}
+
+async function checkAppUpdate(){
+  const isApp=location.search.includes("app=1")||/wv|AndroidApp/i.test(navigator.userAgent);
+  if(!isApp||!CONFIG.supabaseKey)return;
+  try{
+    const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/app_releases?id=eq.1&select=*`,{
+      headers:{apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey}
+    });
+    const rel=(await r.json())?.[0];
+    if(rel&&Number(rel.version_code)>CONFIG.appVersionCode&&rel.apk_url){
+      $("updateText").textContent=`الإصدار ${rel.version_name} متوفر.${rel.changelog?"\n"+rel.changelog:""}`;
+      $("updateLink").href=rel.apk_url;
+      $("updateLaterBtn").hidden=Boolean(rel.force_update);
+      $("updateModal").hidden=false;
+    }
   }catch{}
 }
 
@@ -554,6 +661,7 @@ window.addEventListener("scroll",()=>$("up").hidden=!introDone||scrollY<400);
 route();
 loadStoreSettings();
 loadRemoteConfig();
+checkAppUpdate();
 setTimeout(finishIntro, 3600);
 </script>
 </body>
