@@ -52,10 +52,10 @@ label{display:block;margin-bottom:4px}
 .card-auth{width:min(400px,100%)}
 #intro{transition:opacity .5s}#intro.out{opacity:0}
 #lion{width:min(380px,82vw);aspect-ratio:1}
-#lion path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t) ease-in-out var(--d) forwards}
+#lion path{fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t) ease-in-out var(--d) forwards}
 #lion .dot{fill:#fff;opacity:0;animation:show .3s var(--d) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes show{to{opacity:1}}
-.intro-name{font-size:2.2rem;opacity:0;animation:show .6s 2.2s forwards}
+.intro-name{font-size:2.2rem;opacity:0;animation:show .6s 2.8s forwards}
 
 header{position:sticky;top:0;z-index:40;background:#000;border-bottom:2px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -91,7 +91,7 @@ main{padding:18px 0 60px}
 @media (prefers-reduced-motion:reduce){#lion path{animation:none;stroke-dashoffset:0}#lion .dot,.intro-name{animation:none;opacity:1}}
 header .row{display:flex;align-items:center;gap:8px}
 .logo{width:44px;height:44px}
-.logo path{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.logo path{fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 .logo circle{fill:#fff}
 header .search{margin:10px 0 8px;padding:10px 14px}
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
@@ -249,38 +249,33 @@ function art([type,n=1]){
 }
 
 function buildLion(){
-  const lionEl = document.getElementById("lion");
-  if(!lionEl) return;
-  try{
-    const paths = [
-      // رأس الأسد واللبدة الذهبية المتناظرة
-      "M200 72 C158 72 128 96 118 128 C96 138 86 164 96 190 C78 210 84 244 110 260 C106 288 128 314 156 318 C170 336 188 344 200 344",
-      "M200 72 C242 72 272 96 282 128 C304 138 314 164 304 190 C322 210 316 244 290 260 C294 288 272 314 244 318 C230 336 212 344 200 344",
-      // الوجه
-      "M200 114 C168 114 146 136 142 172 C138 206 148 244 170 272 C182 288 194 296 200 298",
-      "M200 114 C232 114 254 136 258 172 C262 206 252 244 230 272 C218 288 206 296 200 298",
-      // الأذنان
-      "M144 132 L120 100 L148 106 L162 122",
-      "M256 132 L280 100 L252 106 L238 122",
-      // العينان
-      "M158 174 Q172 162 186 176 Q172 186 158 174 Z",
-      "M242 174 Q228 162 214 176 Q228 186 242 174 Z",
-      // الأنف والفم
-      "M184 220 L216 220 L205 240 L195 240 Z",
-      "M200 240 L200 258",
-      "M172 262 Q188 276 200 258 Q212 276 228 262",
-      // الشوارب
-      "M152 232 L114 226 M152 244 L112 248 M156 256 L122 268",
-      "M248 232 L286 226 M248 244 L288 248 M244 256 L278 268",
-      // أشعة اللبدة
-      "M200 72 L200 44 M156 84 L138 58 M244 84 L262 58 M116 124 L86 108 M284 124 L314 108"
-    ];
-    const html = paths.map((d,i)=>`<path pathLength="1" d="${d}" style="--d:${(i*0.12).toFixed(2)}s;--t:0.55s"/>`).join("")
-      + `<circle class="dot" cx="172" cy="174" r="6" style="--d:0.7s"/><circle class="dot" cx="228" cy="174" r="6" style="--d:0.7s"/>`;
-    lionEl.innerHTML = html;
-  }catch{
-    lionEl.innerHTML = `<circle cx="200" cy="200" r="110" fill="none" stroke="#ff8c1a" stroke-width="6"/><text x="200" y="218" text-anchor="middle" font-size="64" font-weight="900" fill="#ff8c1a">صقر</text>`;
-  }
+  const parts=[];
+  const add=(d,start,time,cls="")=>parts.push(`<path pathLength="1" d="${d}" class="${cls}" style="--d:${start}s;--t:${time}s"/>`);
+  const mirror=d=>d.replace(/(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/g,(_,x,y)=>`${400-x} ${y}`);
+  const both=(d,s,t)=>{add(d,s,t);add(mirror(d),s,t);};
+  both("M150 180 Q165 166 182 182 Q166 190 150 180",0,.5);
+  both("M142 166 Q165 150 188 171",.2,.4);
+  add("M180 228 Q200 218 220 228 Q216 242 200 250 Q184 242 180 228 Z",.5,.45);
+  both("M187 186 Q189 205 180 228",.65,.35);
+  add("M200 250 L200 264",.9,.15);
+  both("M200 264 Q184 280 166 268",1,.3);
+  both("M174 278 Q200 316 200 298",1.15,.3);
+  both("M200 122 Q160 122 136 148 Q120 178 130 215 Q128 250 154 272 Q168 312 200 318",1.3,.7);
+  both("M142 142 Q112 108 122 92 Q148 90 166 126",1.8,.4);
+  both("M140 130 Q126 110 130 104 Q143 105 153 126",2,.3);
+  both("M200 130 Q196 148 200 162",2,.3);
+  both("M168 244 L112 236 M168 254 L116 260",2.1,.3);
+  const ring=(count,r1,r2,offset,start,span)=>{
+    const p=(a,r)=>`${(200+Math.sin(a)*r).toFixed(1)} ${(205-Math.cos(a)*r).toFixed(1)}`;
+    const step=Math.PI*2/count;
+    for(let i=0;i<count;i++){
+      const a=(i+offset)*step;
+      add(`M${p(a-step/2,r1)} Q${p(a-step*.35,r2-6)} ${p(a+step*.18,r2)} Q${p(a+step*.15,(r1+r2)/2)} ${p(a+step/2,r1)}`,(start+i/count*span).toFixed(2),.35);
+    }
+  };
+  ring(14,128,162,0,2.2,.6);
+  ring(18,158,194,.5,2.7,.8);
+  document.getElementById("lion").innerHTML=parts.join("")+[165,235].map(x=>`<circle class="dot" cx="${x}" cy="179" r="5" style="--d:.45s"/>`).join("");
 }
 
 const $=id=>document.getElementById(id);
@@ -362,7 +357,8 @@ const itemCard=i=>{
   return `<article class="item">
     <button type="button" class="star-btn ${starred?"on":""}" aria-label="إضافة إلى المفضلة" onclick="toggleFav('${i.id}')">${starred?"★":"☆"}</button>
     ${art(i.art)}<div class="info"><h3>${i.name}</h3>
-    ${i.contactOnly?"" : (i.noteBadge?`<div class="usd" style="color:var(--gold)">${i.noteBadge}</div>`:"" + (i.usd?priceHtml(i.usd):`<div class="usd">السعر حسب الطلب</div>`))}
+    ${i.contactOnly ? "" : (i.usd ? priceHtml(i.usd) : `<div class="usd">السعر حسب الطلب</div>`)}
+    ${i.noteBadge && !i.contactOnly ? `<div class="usd" style="color:var(--gold)">${i.noteBadge}</div>` : ""}
     ${actionBtn}</div></article>`;
 };
 const section=(c,list)=>list.length
@@ -519,7 +515,7 @@ window.addEventListener("scroll",()=>$("up").hidden=!introDone||scrollY<400);
 route();
 loadStoreSettings();
 loadRemoteConfig();
-setTimeout(finishIntro, 3200);
+setTimeout(finishIntro, 3600);
 </script>
 </body>
 </html>
