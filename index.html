@@ -464,6 +464,19 @@ async function sendOrder(e){
   const totalUsd=paid?Number((i.usd*(i.boost?1:qty)).toFixed(2)):0;
   const summary=[`${i.name} × ${finalQty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
 
+  const catObj=getCats().find(c=>c.id===i.cat);
+  const categoryLabel=catObj?catObj.name:(i.cat||"عام");
+  const priceLabel=paid?`$${totalUsd.toFixed(2)} (${syp(totalUsd)})`:"حجز";
+  const accountInfo=[
+    `الاسم: ${o.name}`,
+    o.player&&`ID: ${o.player}`,
+    o.targetUrl&&`الرابط: ${o.targetUrl}`,
+    o.ref&&`حوالة: ${o.ref}`,
+    o.details&&`التفاصيل: ${o.details}`,
+    o.hasProof&&"مرفق: صورة إثبات دفع"
+  ].filter(Boolean).join(" | ");
+  const notesText=[`الكمية: ${finalQty}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
+
   if(CONFIG.orderUrl){
     try{const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});if(wr.ok)sent=true}catch{}
   }
@@ -471,8 +484,17 @@ async function sendOrder(e){
     try{
       const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/orders`,{
         method:"POST",
-        headers:{"Content-Type":"application/json","Prefer":"return=minimal",apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey},
-        body:JSON.stringify({user_id:o.phone||"guest",total:totalUsd,status:summary})
+        headers:{"Content-Type":"application/json","Prefer":"return=representation",apikey:CONFIG.supabaseKey,Authorization:"Bearer "+CONFIG.supabaseKey},
+        body:JSON.stringify({
+          product_title:`${i.name} × ${finalQty}`,
+          category:categoryLabel,
+          price:priceLabel,
+          account_info:accountInfo||o.name,
+          whatsapp:o.phone,
+          notes:notesText,
+          total:String(totalUsd),
+          status:"جديد"
+        })
       });
       sent=r.ok;
     }catch{}
