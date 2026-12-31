@@ -153,28 +153,32 @@ const CONFIG = {
   orderUrl: ""
 };
 
-const BOOST_TIERS = [100,200,300,400,1000,3000,4000,5000,6000,7000,8000,9000,10000];
+const BOOST_TIERS = [100,500,1000,3000,5000,10000];
+const HIGH_TIERS = [500000,1000000,2000000];
+
 const IG_SERVICES = [
-  ["ig-real-365","متابعين إنستغرام حقيقيين ضمان 365 يوم",1.08*4,"ضمان 365 يوم"],
-  ["ig-old-instant","متابعين إنستغرام حسابات قديمة فوري",1.08*4,"فوري"],
-  ["ig-old-365","متابعين إنستغرام حسابات قديمة ضمان 365 يوم",1.38*4,"ضمان 365 يوم"],
-  ["ig-story-views","مشاهدات ستوري إنستغرام جميع القصص فوري",0.265*4,"بدء فوري"],
-  ["ig-reels-likes","لايكات ريلز ومنشورات إنستغرام حقيقي",0.38*4,"حقيقي"],
-  ["ig-story-likes","لايكات ستوري إنستغرام بدء فوري",0.48*4,"بدء فوري"],
-  ["ig-save","حفظ (Save) منشورات إنستغرام بدون انخفاض",0.18*4,"بدون انخفاض"],
-  ["ig-shares","مشاركات إنستغرام جودة عالية",0.18*4,"جودة عالية"],
-  ["ig-shares-life","مشاركات إنستغرام فوري ضمان مدى الحياة",0.18*4,"ضمان مدى الحياة"],
-  ["ig-repost","إعادة نشر (Repost) إنستغرام سريع",0.88*4,"ضمان سريع"]
+  ["ig-real-365","متابعين إنستغرام حقيقيين ضمان 365 يوم",1.08*4,"ضمان 365 يوم",BOOST_TIERS],
+  ["ig-old-instant","متابعين إنستغرام حسابات قديمة فوري",1.08*4,"فوري",BOOST_TIERS],
+  ["ig-old-365","متابعين إنستغرام حسابات قديمة ضمان 365 يوم",1.38*4,"ضمان 365 يوم",BOOST_TIERS],
+  ["ig-reels-views","مشاهدات ريلز إنستغرام سريع",0.18*4,"بدء فوري",[...BOOST_TIERS,...HIGH_TIERS]],
+  ["ig-story-views","مشاهدات ستوري إنستغرام جميع القصص فوري",0.265*4,"بدء فوري",BOOST_TIERS],
+  ["ig-reels-likes","لايكات ريلز ومنشورات إنستغرام حقيقي",0.38*4,"حقيقي",[...BOOST_TIERS,...HIGH_TIERS]],
+  ["ig-story-likes","لايكات ستوري إنستغرام بدء فوري",0.48*4,"بدء فوري",BOOST_TIERS],
+  ["ig-save","حفظ (Save) منشورات إنستغرام بدون انخفاض",0.18*4,"بدون انخفاض",BOOST_TIERS],
+  ["ig-shares","مشاركات إنستغرام جودة عالية",0.18*4,"جودة عالية",BOOST_TIERS],
+  ["ig-shares-life","مشاركات إنستغرام فوري ضمان مدى الحياة",0.18*4,"ضمان مدى الحياة",BOOST_TIERS],
+  ["ig-repost","إعادة نشر (Repost) إنستغرام سريع",0.88*4,"ضمان سريع",BOOST_TIERS]
 ];
+
 const FB_SERVICES = [
-  ["fb-followers","متابعين فيسبوك ملفات شخصية وصفحات",1.2*4,"ملفات وصفحات"],
-  ["fb-views","مشاهدات فيديوهات وريلز فيسبوك",0.18*4,"فيديوهات وريلز"],
-  ["fb-love","تفاعلات منشورات فيسبوك حب ❤️",0.58*4,"تفاعل حب"],
-  ["fb-care","تفاعلات منشورات فيسبوك أدعمه 🤗",0.68*4,"تفاعل أدعمه"],
-  ["fb-haha","تفاعلات منشورات فيسبوك هاها 😂",0.58*4,"تفاعل هاها"],
-  ["fb-wow","تفاعلات منشورات فيسبوك واو 😮",0.58*4,"تفاعل واو"],
-  ["fb-sad","تفاعلات منشورات فيسبوك حزين 😢",0.58*4,"تفاعل حزين"],
-  ["fb-angry","تفاعلات منشورات فيسبوك غاضب 😡",0.58*4,"تفاعل غاضب"]
+  ["fb-followers","متابعين فيسبوك ملفات شخصية وصفحات",1.2*4,"ملفات وصفحات",BOOST_TIERS],
+  ["fb-views","مشاهدات فيديوهات وريلز فيسبوك",0.18*4,"فيديوهات وريلز",[...BOOST_TIERS,...HIGH_TIERS]],
+  ["fb-love","تفاعلات منشورات فيسبوك حب ❤️",0.58*4,"تفاعل حب",[...BOOST_TIERS,...HIGH_TIERS]],
+  ["fb-care","تفاعلات منشورات فيسبوك أدعمه 🤗",0.68*4,"تفاعل أدعمه",BOOST_TIERS],
+  ["fb-haha","تفاعلات منشورات فيسبوك هاها 😂",0.58*4,"تفاعل هاها",BOOST_TIERS],
+  ["fb-wow","تفاعلات منشورات فيسبوك واو 😮",0.58*4,"تفاعل واو",BOOST_TIERS],
+  ["fb-sad","تفاعلات منشورات فيسبوك حزين 😢",0.58*4,"تفاعل حزين",BOOST_TIERS],
+  ["fb-angry","تفاعلات منشورات فيسبوك غاضب 😡",0.58*4,"تفاعل غاضب",BOOST_TIERS]
 ];
 
 const BASE_ITEMS = [
@@ -195,11 +199,11 @@ const BASE_ITEMS = [
   {"id":"chatgpt-month","name":"ChatGPT شهر","cat":"subs","art":["ai"],"usd":32},
   {"id":"gemini-month","name":"Gemini شهر","cat":"subs","art":["gemini"],"usd":32},
 
-  ...IG_SERVICES.flatMap(([k,label,ratePerK,note])=>
-    BOOST_TIERS.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
+  ...IG_SERVICES.flatMap(([k,label,ratePerK,note,tiers])=>
+    tiers.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
   ),
-  ...FB_SERVICES.flatMap(([k,label,ratePerK,note])=>
-    BOOST_TIERS.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
+  ...FB_SERVICES.flatMap(([k,label,ratePerK,note,tiers])=>
+    tiers.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
   ),
 
   {"id":"wa-fake","name":"رقم واتساب فيك","cat":"numbers","art":["num"],"contactOnly":true,"noteBadge":"تواصل واستلم رقمك"},
