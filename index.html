@@ -1,14 +1,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="google-site-verification" content="sroatnwLyzFL2YMukwivkWmLDTSgVzJ7_XVeWi1SiB4" />
-
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، رشق السوشيال ميديا، التطبيقات، البوتات، والاشتراكات بأسعار واضحة.">
+<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، رشق فيسبوك وإنستغرام، اشتراكات الذكاء الاصطناعي، وأرقام واتساب وهمية.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="صقر ستور | متجر رقمي">
-<meta property="og:description" content="متجر رقمي لشحن الألعاب والتطبيقات والرشق والاشتراكات.">
+<meta property="og:description" content="متجر رقمي لشحن الألعاب والرشق والاشتراكات والأرقام.">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="only dark">
 <meta name="theme-color" content="#000000">
@@ -28,9 +27,7 @@ svg{display:block}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 h1,h2,h3{font-weight:900;line-height:1.45}
 
-/* الإطار الذهبي حول الموقع كله */
 .frame{position:fixed;top:5px;right:5px;bottom:5px;left:5px;border:2px solid var(--gold);border-radius:20px;pointer-events:none;z-index:300;box-shadow:0 0 14px rgba(255,140,26,.35),inset 0 0 14px rgba(255,140,26,.18)}
-/* خلفية طبيعية بخطوط بيضاء */
 #scenery{position:fixed;left:0;right:0;bottom:0;width:100%;height:55vh;opacity:.22;z-index:-1;pointer-events:none}
 
 .wrap{width:min(680px,100% - 36px);margin-inline:auto}
@@ -127,7 +124,7 @@ header .search{margin:10px 0 8px;padding:10px 14px}
       <a class="row" href="#"><svg class="logo" id="logo" viewBox="0 0 400 400" aria-hidden="true"></svg><span class="brand gold-text">صقر ستور</span></a>
       <button class="burger" aria-label="القائمة" onclick="menu(true)"><i></i><i></i><i></i></button>
     </div>
-    <input class="search" id="search" type="search" placeholder="ابحث عن لعبة أو تطبيق أو رشق..." aria-label="بحث" oninput="search(this.value)">
+    <input class="search" id="search" type="search" placeholder="ابحث عن لعبة أو رشق أو اشتراك..." aria-label="بحث" oninput="search(this.value)">
     <nav class="chips" id="chips"></nav>
   </div></header>
   <main class="wrap" id="view"></main>
@@ -140,81 +137,65 @@ header .search{margin:10px 0 8px;padding:10px 14px}
 <div class="shade" id="shade" hidden onclick="if(event.target===this)menu(false)"><nav class="drawer" id="drawer"></nav></div>
 
 <script>
-/* ============ الإعدادات ============ */
 const CONFIG = {
   usdRate: 143,
   wallet: "0c238e5b01035e62fb44ff811078e433",
-  whatsapp: "1994409394095",
+  whatsapp: "79964508450",
   supabaseUrl: "https://hzvlihhkoyancsjrpwbd.supabase.co",
   supabaseKey: "sb_publishable_-6PnK32ZaEmbXQK9Rbzf6Q_nYqNnxVA",
-  orderUrl: "" // اختياري: رابط Webhook أو Worker لإرسال الطلب مباشرة إلى البوت
+  orderUrl: "" // ضع رابط Webhook / Worker للبوت هنا للإرسال المباشر
 };
-const ITEMS = [
-  {"id": "uc-60", "name": "60 شدة", "cat": "pubg", "art": ["uc", 1], "game": true, "usd": 1.15},
-  {"id": "uc-180", "name": "180 شدة", "cat": "pubg", "art": ["uc", 2], "game": true, "usd": 3.4},
-  {"id": "uc-325", "name": "325 شدة", "cat": "pubg", "art": ["uc", 2], "game": true, "usd": 5.9},
-  {"id": "uc-660", "name": "660 شدة", "cat": "pubg", "art": ["uc", 3], "game": true, "usd": 11.5},
-  {"id": "uc-1800", "name": "1800 شدة", "cat": "pubg", "art": ["uc", 4], "game": true, "usd": 28.75},
-  {"id": "uc-3850", "name": "3850 شدة", "cat": "pubg", "art": ["uc", 5], "game": true, "usd": 57.5},
-  {"id": "uc-8100", "name": "8100 شدة", "cat": "pubg", "art": ["uc", 6], "game": true, "usd": 115},
-  {"id": "uc-16200", "name": "16200 شدة", "cat": "pubg", "art": ["uc", 7], "game": true, "usd": 230},
-  {"id": "uc-24300", "name": "24300 شدة", "cat": "pubg", "art": ["uc", 8], "game": true, "usd": 345},
-  {"id": "uc-32400", "name": "32400 شدة", "cat": "pubg", "art": ["uc", 9], "game": true, "usd": 460},
-  {"id": "ff-100", "name": "100 جوهرة", "cat": "ff", "art": ["gem", 1], "game": true, "usd": 1.1},
-  {"id": "ff-210", "name": "210 جوهرة", "cat": "ff", "art": ["gem", 2], "game": true, "usd": 2.2},
-  {"id": "ff-310", "name": "310 جوهرة", "cat": "ff", "art": ["gem", 3], "game": true, "usd": 3.3},
-  {"id": "ff-520", "name": "520 جوهرة", "cat": "ff", "art": ["gem", 4], "game": true, "usd": 5.4},
-  {"id": "ff-1060", "name": "1060 جوهرة", "cat": "ff", "art": ["gem", 5], "game": true, "usd": 10.8},
-  {"id": "ff-2180", "name": "2180 جوهرة", "cat": "ff", "art": ["gem", 6], "game": true, "usd": 21.6},
-  {"id": "ff-5600", "name": "5600 جوهرة", "cat": "ff", "art": ["gem", 7], "game": true, "usd": 54},
-  {"id": "ws-pack", "name": "حزمة ألعاب", "cat": "wholesale", "art": ["pad"], "usd": 25},
-  {"id": "ws-pubg", "name": "ببجي موبايل", "cat": "wholesale", "art": ["shield"]},
-  {"id": "ws-ff", "name": "فري فاير", "cat": "wholesale", "art": ["shield"]},
-  {"id": "ws-ml", "name": "موبايل ليجند", "cat": "wholesale", "art": ["sword"]},
-  {"id": "ws-cod", "name": "كول أوف ديوتي موبايل", "cat": "wholesale", "art": ["shield"]},
-  {"id": "ws-coc", "name": "كلاش أوف كلانس", "cat": "wholesale", "art": ["sword"]},
-  {"id": "ws-rbx", "name": "روبلوكس", "cat": "wholesale", "art": ["blocks"]},
-  {"id": "ws-fb", "name": "إي فوتبول", "cat": "wholesale", "art": ["ball"]},
-  {"id": "ws-ludo", "name": "يلا لودو", "cat": "wholesale", "art": ["dice"]},
 
-  /* قسم رشق السوشيال ميديا */
-  {"id": "tt-likes", "name": "رشق لايكات تيك توك", "cat": "social", "art": ["tiktok"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.004},
-  {"id": "tt-views", "name": "رشق مشاهدات تيك توك", "cat": "social", "art": ["tiktok"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.0015},
-  {"id": "ig-likes", "name": "رشق لايكات إنستغرام", "cat": "social", "art": ["instagram"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.004},
-  {"id": "ig-views", "name": "رشق مشاهدات إنستغرام", "cat": "social", "art": ["instagram"], "boost": true, "minQty": 100, "maxQty": 100000, "unitUsd": 0.0015},
+const BOOST_TIERS = [100,200,300,400,1000,3000,4000,5000,6000,7000,8000,9000,10000];
+const BASE_ITEMS = [
+  // الألعاب (شدات ببجي + جواهر فري فاير فقط)
+  {"id":"uc-60","name":"60 شدة","cat":"pubg","art":["uc",1],"game":true,"usd":1.15},
+  {"id":"uc-180","name":"180 شدة","cat":"pubg","art":["uc",2],"game":true,"usd":3.4},
+  {"id":"uc-325","name":"325 شدة","cat":"pubg","art":["uc",2],"game":true,"usd":5.9},
+  {"id":"uc-660","name":"660 شدة","cat":"pubg","art":["uc",3],"game":true,"usd":11.5},
+  {"id":"uc-1800","name":"1800 شدة","cat":"pubg","art":["uc",4],"game":true,"usd":28.75},
+  {"id":"uc-3850","name":"3850 شدة","cat":"pubg","art":["uc",5],"game":true,"usd":57.5},
+  {"id":"uc-8100","name":"8100 شدة","cat":"pubg","art":["uc",6],"game":true,"usd":115},
+  {"id":"ff-100","name":"100 جوهرة","cat":"ff","art":["gem",1],"game":true,"usd":1.1},
+  {"id":"ff-210","name":"210 جوهرة","cat":"ff","art":["gem",2],"game":true,"usd":2.2},
+  {"id":"ff-310","name":"310 جوهرة","cat":"ff","art":["gem",3],"game":true,"usd":3.3},
+  {"id":"ff-520","name":"520 جوهرة","cat":"ff","art":["gem",4],"game":true,"usd":5.4},
+  {"id":"ff-1060","name":"1060 جوهرة","cat":"ff","art":["gem",5],"game":true,"usd":10.8},
+  {"id":"ff-2180","name":"2180 جوهرة","cat":"ff","art":["gem",6],"game":true,"usd":21.6},
 
-  {"id": "ap-tt", "name": "عملات تيك توك", "cat": "apps", "art": ["note"]},
-  {"id": "ap-bigo", "name": "بيغو لايف", "cat": "apps", "art": ["mic"]},
-  {"id": "ap-likee", "name": "لايكي", "cat": "apps", "art": ["play"]},
-  {"id": "ap-yalla", "name": "يلا شات", "cat": "apps", "art": ["chat"]},
-  {"id": "ap-imo", "name": "إيمو", "cat": "apps", "art": ["chat"]},
-  {"id": "ap-nf", "name": "نتفليكس", "cat": "apps", "art": ["play"]},
-  {"id": "ap-shahid", "name": "شاهد", "cat": "apps", "art": ["play"]},
-  {"id": "ap-sp", "name": "سبوتيفاي", "cat": "apps", "art": ["note"]},
-  {"id": "ff-week", "name": "العضوية الأسبوعية", "cat": "subs", "art": ["crown"], "game": true, "usd": 2.3},
-  {"id": "ff-month", "name": "العضوية الشهرية", "cat": "subs", "art": ["crown"], "game": true, "usd": 11.5},
-  {"id": "ai-pro", "name": "ذكاء اصطناعي شهر", "cat": "subs", "art": ["ai"], "usd": 8},
-  {"id": "ai-3m", "name": "ذكاء اصطناعي 3 أشهر", "cat": "subs", "art": ["ai"], "usd": 22},
-  {"id": "ai-year", "name": "ذكاء اصطناعي سنة", "cat": "subs", "art": ["ai"], "usd": 80},
+  // الاشتراكات (ChatGPT و Gemini فقط)
+  {"id":"chatgpt-month","name":"ChatGPT شهر","cat":"subs","art":["ai"],"usd":32},
+  {"id":"gemini-month","name":"Gemini شهر","cat":"subs","art":["ai"],"usd":32},
 
-  /* قسم حجز موقع أو تطبيق أو بوت */
-  {"id": "bk-app", "name": "حجز تطبيق أندرويد", "cat": "build", "art": ["app"], "field": "اسم التطبيق، المزايا، والواجهة المطلوبة"},
-  {"id": "bk-web", "name": "حجز موقع إلكتروني", "cat": "build", "art": ["web"], "field": "عدد المنتجات والأقسام ونظام الطلبات"},
-  {"id": "bk-shop", "name": "حجز متجر رقمي متكامل", "cat": "build", "art": ["shop"], "field": "اسم المتجر، طرق الدفع، واللوحة الإدارية"},
-  {"id": "bk-bot", "name": "حجز بوت تلغرام / واتساب", "cat": "build", "art": ["bot"], "field": "وظيفة البوت، الأوامر، والربط مع قاعدة البيانات"},
-  {"id": "wa-num", "name": "رقم بدون شريحة", "cat": "numbers", "art": ["num"], "closed": true}
+  // رشق فيسبوك وإنستغرام (متابعين حقيقيين + لايكات + مشاهدات، أسعار مضاعفة 4x)
+  ...BOOST_TIERS.map(n=>({"id":`fb-followers-${n}`,"name":`متابعين حقيقيين فيسبوك ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*2.4*4).toFixed(2))})),
+  ...BOOST_TIERS.map(n=>({"id":`fb-likes-${n}`,"name":`لايكات فيسبوك ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*1.2*4).toFixed(2))})),
+  ...BOOST_TIERS.map(n=>({"id":`fb-views-${n}`,"name":`مشاهدات فيسبوك ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*0.8*4).toFixed(2))})),
+  ...BOOST_TIERS.map(n=>({"id":`ig-followers-${n}`,"name":`متابعين حقيقيين إنستغرام ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*2.6*4).toFixed(2))})),
+  ...BOOST_TIERS.map(n=>({"id":`ig-likes-${n}`,"name":`لايكات إنستغرام ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*1.1*4).toFixed(2))})),
+  ...BOOST_TIERS.map(n=>({"id":`ig-views-${n}`,"name":`مشاهدات إنستغرام ${n.toLocaleString("en-US")}`,"cat":"social","art":["instagram"],"boost":true,"qtyFixed":n,"usd":Number(((n/1000)*0.75*4).toFixed(2))})),
+
+  // أرقام واتساب وهمية (من دون ضمان ومن دون شريحة)
+  {"id":"wa-num-us","name":"رقم واتساب وهمي أمريكي","cat":"numbers","art":["num"],"usd":6,"noteBadge":"من دون ضمان — من دون شريحة"},
+  {"id":"wa-num-ru","name":"رقم واتساب وهمي روسي","cat":"numbers","art":["num"],"usd":5,"noteBadge":"من دون ضمان — من دون شريحة"},
+  {"id":"wa-num-id","name":"رقم واتساب وهمي إندونيسي","cat":"numbers","art":["num"],"usd":4,"noteBadge":"من دون ضمان — من دون شريحة"},
+
+  // حجز موقع / تطبيق / بوت
+  {"id":"bk-app","name":"حجز تطبيق أندرويد","cat":"build","art":["app"],"field":"اسم التطبيق والمزايا"},
+  {"id":"bk-web","name":"حجز موقع إلكتروني","cat":"build","art":["web"],"field":"عدد المنتجات والأقسام"},
+  {"id":"bk-bot","name":"حجز بوت تلغرام / واتساب","cat":"build","art":["bot"],"field":"وظيفة البوت والأوامر"}
 ];
-const CATS = [
+
+const BASE_CATS = [
   {id:"pubg",name:"شدات ببجي",art:["uc",3]},
   {id:"ff",name:"فري فاير",art:["gem",3]},
-  {id:"social",name:"رشق السوشيال",art:["tiktok"]},
-  {id:"wholesale",name:"المزيد من الألعاب",art:["pad"]},
-  {id:"apps",name:"التطبيقات",art:["chat"]},
-  {id:"subs",name:"الاشتراكات",art:["crown"]},
-  {id:"build",name:"موقع / تطبيق / بوت",art:["bot"]},
-  {id:"numbers",name:"أرقام",art:["num"]}
+  {id:"social",name:"الرشق",art:["fb"]},
+  {id:"subs",name:"الاشتراكات",art:["ai"]},
+  {id:"numbers",name:"أرقام واتساب",art:["num"]},
+  {id:"build",name:"حجز موقع / بوت",art:["bot"]},
+  {id:"apps",name:"التطبيقات",art:["app"],emptyNote:"القسم فارغ حالياً."}
 ];
-const CHIPS=[["","الرئيسية"],["games","الألعاب"],["social","الرشق"],["apps","التطبيقات"],["subs","الاشتراكات"],["build","حجز موقع / بوت"]];
+const CHIPS=[["","الرئيسية"],["games","الألعاب"],["social","الرشق"],["subs","الاشتراكات"],["numbers","الأرقام"],["build","الحجز"],["apps","التطبيقات"]];
 
 function art([type,n=1]){
   const O="#ff8c1a",D="#7a3d00";
@@ -228,27 +209,15 @@ function art([type,n=1]){
     s=[[100,74,1.2],[38,98,.65],[163,94,.7],[46,40,.5],[156,38,.45],[70,122,.35],[134,122,.35]].slice(0,n).reverse().map(p=>gem(...p)).join("");
   }else{
     const P={
-      tiktok:`<path d="M116 26v64a24 24 0 1 1-24-24"/><path d="M116 26c8 16 20 24 34 26"/>`,
+      fb:`<path d="M126 32h-16c-14 0-24 10-24 24v16H68v22h18v44h24V94h18l4-22h-22V58c0-4 3-7 7-7h15z"/>`,
       instagram:`<rect x="52" y="24" width="96" height="96" rx="26"/><circle cx="100" cy="72" r="24"/><circle cx="130" cy="44" r="5" fill="${O}" stroke="none"/>`,
-      bot:`<rect x="56" y="34" width="88" height="76" rx="18"/><path d="M100 14v20M78 68h.1M122 68h.1M78 90h44"/>`,
-      pad:`<path d="M66 45h68c24 0 40 30 40 55c0 20-20 22-38-6H64c-18 28-38 26-38 6c0-25 16-55 40-55z"/><path d="M72 58v24M60 70h24"/><circle cx="128" cy="62" r="6"/><circle cx="144" cy="78" r="6"/>`,
-      sword:`<path d="M150 20l-70 80M150 20l-4 24l-58 66M70 90l30 30M76 114l-22 22"/>`,
-      blocks:`<path d="M60 70h40v40H60zM100 70h40v40h-40zM80 30h40v40H80z"/>`,
-      ball:`<circle cx="100" cy="74" r="48"/><path d="M100 54l20 15l-8 23H88l-8-23zM100 54V26M120 69l26-9M112 92l16 23M88 92l-16 23M80 69l-26-9"/>`,
-      shield:`<path d="M100 24l46 16v34c0 30-22 46-46 56c-24-10-46-26-46-56V40zM82 76l14 14l26-28"/>`,
-      chat:`<path d="M46 40h108v66H96l-30 24v-24H46z"/><path d="M76 73h.1M100 73h.1M124 73h.1"/>`,
-      mic:`<rect x="80" y="20" width="40" height="70" rx="20"/><path d="M62 68c0 54 76 54 76 0M100 110v22M76 132h48"/>`,
-      note:`<path d="M82 112V38l60-14v74"/><circle cx="66" cy="112" r="16"/><circle cx="126" cy="98" r="16"/>`,
-      play:`<rect x="38" y="34" width="124" height="82" rx="14"/><path d="M88 56l32 19l-32 19zM70 132h60"/>`,
-      dice:`<rect x="56" y="32" width="88" height="88" rx="18"/><path d="M80 56h.1M120 56h.1M100 76h.1M80 96h.1M120 96h.1"/>`,
-      crown:`<path d="M52 108L42 40l34 28l24-44l24 44l34-28l-10 68zM52 124h96"/>`,
       ai:`<rect x="64" y="40" width="72" height="72" rx="16"/><path d="M84 40V20M116 40V20M84 112v20M116 112v20M64 60H42M64 92H42M136 60h22M136 92h22M84 90q16 12 32 0M86 66h.1M114 66h.1"/>`,
+      bot:`<rect x="56" y="34" width="88" height="76" rx="18"/><path d="M100 14v20M78 68h.1M122 68h.1M78 90h44"/>`,
       web:`<rect x="34" y="28" width="132" height="98" rx="10"/><path d="M34 52h132M52 70h96v18H52zM52 100h26v14H52zM87 100h26v14H87zM122 100h26v14h-26z"/>`,
-      shop:`<path d="M50 70v62h100V70M40 70l14-40h92l14 40q-15 18-30 0q-15 18-30 0q-15 18-30 0q-15 18-30 0q-15 18-30 0zM84 132V96h32v36"/>`,
       app:`<rect x="62" y="10" width="76" height="132" rx="16"/><path d="M80 38h16v16H80zM104 38h16v16h-16zM80 66h16v16H80zM104 66h16v16h-16zM86 124h28"/>`,
       num:`<rect x="62" y="10" width="76" height="132" rx="16"/><path d="M86 72V60a14 14 0 0 1 28 0v12"/><path d="M78 72h44v34H78z"/>`
     };
-    s=`<g fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${P[type]}</g>`;
+    s=`<g fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${P[type]||P.bot}</g>`;
   }
   return `<svg viewBox="0 0 200 150" width="100%" aria-hidden="true"><path d="M0 138L34 108L52 124L70 112M132 118L156 96L176 116L200 104M0 146Q100 136 200 144M18 24h8M22 20v8M176 18h8M180 14v8" fill="none" stroke="#fff" stroke-width="1" opacity=".4"/>${s}</svg>`;
 }
@@ -280,12 +249,10 @@ function buildLion(){
   };
   ring(14,128,162,0,2.2,.6);
   ring(18,158,194,.5,2.7,.8);
-  document.getElementById("lion").innerHTML=parts.join("")+
-    [165,235].map(x=>`<circle class="dot" cx="${x}" cy="179" r="5" style="--d:.45s"/>`).join("");
+  document.getElementById("lion").innerHTML=parts.join("")+[165,235].map(x=>`<circle class="dot" cx="${x}" cy="179" r="5" style="--d:.45s"/>`).join("");
 }
 
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mem={};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const latin=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵٦٧٨٩".indexOf(d)).trim();
@@ -294,75 +261,81 @@ const validPhone=s=>/^\+?\d{8,15}$/.test(s);
 const syp=u=>Math.round(u*CONFIG.usdRate).toLocaleString("en-US")+" ل.س";
 const waLink=t=>`https://wa.me/${CONFIG.whatsapp}${t?"?text="+encodeURIComponent(t):""}`;
 
-/* تحكم الأسعار من البوت عبر Supabase أو localStorage */
-let priceMap = store.get("saqr_price_overrides") || {};
-let current=null, qty=1, proofData="";
+/* تحكم كامل من البوت عبر localStorage أو Supabase */
+let botControl = store.get("saqr_bot_config") || {
+  hiddenCats: [],
+  hiddenItems: [],
+  extraCats: [],
+  extraItems: [],
+  priceOverrides: {}
+};
 
-function itemUnitUsd(i){
-  const ov = priceMap[i.id];
-  if(typeof ov === "number" && ov > 0) return ov;
-  if(i.boost) return Number(i.unitUsd || 0);
-  return Number(i.usd || 0);
+function getCats(){
+  const merged = [...BASE_CATS, ...(botControl.extraCats||[])]
+    .filter(c=>!(botControl.hiddenCats||[]).includes(c.id));
+  const listFor = id => getItems().filter(i=>i.cat===id);
+  return merged.sort((a,b)=>(listFor(a.id).length?0:1)-(listFor(b.id).length?0:1));
 }
-function itemTotalUsd(i, q){
-  const ov = priceMap[i.id];
-  if(i.boost){
-    return Number((itemUnitUsd(i) * q).toFixed(2));
-  }
-  if(typeof ov === "number" && ov > 0) return Number((ov * q).toFixed(2));
-  return i.usd ? Number((i.usd * q).toFixed(2)) : 0;
+function getItems(){
+  return [...BASE_ITEMS, ...(botControl.extraItems||[])]
+    .filter(i=>!(botControl.hiddenItems||[]).includes(i.id))
+    .map(i=>{
+      const ov = botControl.priceOverrides?.[i.id];
+      return (typeof ov==="number" && ov>0) ? {...i, usd:ov} : i;
+    });
 }
-function isPaidItem(i){
-  return Boolean(i.usd || i.boost || (typeof priceMap[i.id] === "number" && priceMap[i.id] > 0));
-}
+
+let current=null, qty=1, proofData="";
 
 function menu(open){
   $("shade").hidden=!open;
   if(!open)return;
+  const cats=getCats();
   $("drawer").innerHTML=`<button class="btn" onclick="menu(false)">إغلاق</button>
     <small>الأقسام</small><a class="btn" href="#" onclick="menu(false)">الرئيسية</a>
-    ${CATS.map(c=>`<a class="btn" href="#cat/${c.id}" onclick="menu(false)">${c.name}</a>`).join("")}
+    ${cats.map(c=>`<a class="btn" href="#cat/${c.id}" onclick="menu(false)">${c.name}</a>`).join("")}
     <small>التواصل</small>
     <a class="btn" target="_blank" rel="noopener" href="${waLink()}">تواصل معنا واتساب</a>`;
 }
 
 const priceHtml=(u,q=1)=>`<div class="price">${syp(u*q)}</div><div class="usd">$${(u*q).toFixed(2)}</div>`;
-const itemCard=i=>{
-  const paid=isPaidItem(i);
-  const unit=itemUnitUsd(i);
-  const sub=i.boost?`<div class="usd">من ${i.minQty} إلى ${i.maxQty.toLocaleString("en-US")}</div>`:(paid?priceHtml(unit):`<div class="usd">${i.closed?"مغلق حالياً":"السعر حسب الطلب"}</div>`);
-  return `<article class="item">${art(i.art)}<div class="info"><h3>${i.name}</h3>
-  ${sub}
-  ${i.closed?'<button class="btn" disabled>مغلق</button>':`<a class="btn btn-gold" href="#buy/${i.id}">اشتري</a>`}</div></article>`;
-};
-const section=(c,list)=>list.length?`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="grid">${list.map(itemCard).join("")}</div></section>`:"";
+const itemCard=i=>`<article class="item">${art(i.art)}<div class="info"><h3>${i.name}</h3>
+  ${i.noteBadge?`<div class="usd" style="color:var(--gold)">${i.noteBadge}</div>`:""}
+  ${i.usd?priceHtml(i.usd):`<div class="usd">السعر حسب الطلب</div>`}
+  <a class="btn btn-gold" href="#buy/${i.id}">اشتري</a></div></article>`;
+const section=(c,list)=>list.length
+  ?`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="grid">${list.map(itemCard).join("")}</div></section>`
+  :`<section class="section"><h2 class="gold-text">${c.name}</h2><div class="box center"><p class="usd">${c.emptyNote||"لا توجد منتجات حالياً."}</p></div></section>`;
 const norm=s=>latin(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
-const catsFor=id=>id==="games"?CATS.filter(c=>["pubg","ff","wholesale"].includes(c.id)):id?CATS.filter(c=>c.id===id):CATS;
+const catsFor=(id,cats)=>{
+  if(id==="games")return cats.filter(c=>["pubg","ff"].includes(c.id));
+  if(id)return cats.filter(c=>c.id===id);
+  return cats;
+};
 function search(q){
-  const n=norm(q);
+  const n=norm(q), cats=getCats(), items=getItems();
   if(!n){route();return}
-  $("view").innerHTML=CATS.map(c=>section(c,ITEMS.filter(i=>i.cat===c.id&&norm(i.name+" "+c.name).includes(n)))).join("")||'<p class="center">لا يوجد منتج بهذا الاسم.</p>';
+  $("view").innerHTML=cats.map(c=>section(c,items.filter(i=>i.cat===c.id&&norm(i.name+" "+c.name).includes(n)))).join("")||'<p class="center">لا يوجد منتج بهذا الاسم.</p>';
 }
 function route(){
   const [page,id]=location.hash.slice(1).split("/"), view=$("view");
-  const item=page==="buy"&&ITEMS.find(i=>i.id===id&&!i.closed), cat=page==="cat"?id:"";
+  const cats=getCats(), items=getItems();
+  const item=page==="buy"&&items.find(i=>i.id===id), cat=page==="cat"?id:"";
   window.scrollTo(0,0);
   $("chips").innerHTML=CHIPS.map(([c,t])=>`<a class="${!item&&c===cat?"on":""}" href="#${c?"cat/"+c:""}">${t}</a>`).join("");
-  if(item){current=item;qty=item.boost?item.minQty:1;proofData="";view.innerHTML=checkout(item);return}
-  const tiles=cat?"":`<div class="cats">${CATS.map(c=>`<a class="cat" href="#cat/${c.id}">${art(c.art)}<span>${c.name}</span></a>`).join("")}</div>`;
-  view.innerHTML=tiles+catsFor(cat).map(c=>section(c,ITEMS.filter(i=>i.cat===c.id))).join("");
+  if(item){current=item;qty=1;proofData="";view.innerHTML=checkout(item);return}
+  const tiles=cat?"":`<div class="cats">${cats.map(c=>`<a class="cat" href="#cat/${c.id}">${art(c.art)}<span>${c.name}</span></a>`).join("")}</div>`;
+  view.innerHTML=tiles+catsFor(cat,cats).map(c=>section(c,items.filter(i=>i.cat===c.id))).join("");
 }
 const field=(id,text,attrs="")=>`<div><label for="${id}">${text}</label><input id="${id}" ${attrs}></div>`;
 function checkout(i){
-  const paid=isPaidItem(i);
-  const totalUsd=itemTotalUsd(i,qty);
+  const paid=!!i.usd;
   return `<div class="stack">
   <div class="head"><h2 class="gold-text">${paid?"الدفع":"طلب حجز"}</h2><a class="btn btn-small" href="#cat/${i.cat}">رجوع</a></div>
   <div class="box center stack"><h2>${i.name}</h2>
-  ${i.boost?`<div class="qty"><span>الكمية (100 - 100,000)</span><div><button type="button" aria-label="إنقاص" onclick="setQty(-100)">−</button><strong id="qty">${qty}</strong><button type="button" aria-label="زيادة" onclick="setQty(100)">+</button></div></div>
-    <div><label for="boostQty">أو أدخل الكمية مباشرة</label><input id="boostQty" type="number" min="${i.minQty}" max="${i.maxQty}" value="${qty}" oninput="setExactQty(this.value)"></div>`
-    :(paid?`<div class="qty"><span>الكمية</span><div><button type="button" aria-label="إنقاص" onclick="setQty(-1)">−</button><strong id="qty">1</strong><button type="button" aria-label="زيادة" onclick="setQty(1)">+</button></div></div>`:"")}
-  ${paid?`<div><p>المبلغ المطلوب (ليرة سورية جديدة)</p><div id="total">${priceHtml(totalUsd,1)}</div></div>`:""}</div>
+  ${i.noteBadge?`<p class="notice">${i.noteBadge}</p>`:""}
+  ${paid&&!i.boost?`<div class="qty"><span>الكمية</span><div><button type="button" aria-label="إنقاص" onclick="setQty(-1)">−</button><strong id="qty">1</strong><button type="button" aria-label="زيادة" onclick="setQty(1)">+</button></div></div>`:""}
+  ${paid?`<div><p>المبلغ المطلوب (ليرة سورية جديدة)</p><div id="total">${priceHtml(i.usd)}</div></div>`:""}</div>
   ${paid?`<div class="box stack"><h3>1) حوّل المبلغ على شيفرة شام كاش</h3><p class="wallet">${CONFIG.wallet}</p><button type="button" class="btn btn-gold" onclick="copyWallet(this)">نسخ الشيفرة</button></div>`:""}
   <form class="box stack" onsubmit="sendOrder(event)" novalidate>
     <h3>${paid?"2) بعد التحويل اكتب بياناتك":"اكتب بياناتك"}</h3>
@@ -370,42 +343,20 @@ function checkout(i){
     ${field("phone","رقم واتساب شغّال *",'type="tel" dir="ltr"')}
     ${i.boost?field("targetUrl","رابط الحساب أو المنشور *",'type="url" dir="ltr" placeholder="https://..."'):""}
     ${i.game?field("player","ID اللاعب *",'dir="ltr" inputmode="numeric"'):""}
-    ${paid?field("ref","رقم عملية التحويل (أو ارفق صورة الإثبات أدناه)",'dir="ltr"'):field("details",(i.field||"المطلوب (الكمية أو الباقة)")+" *")}
-    ${paid?`<div><label for="proof">صورة إثبات الدفع (اختياري إذا لم يتوفر رقم التحويل)</label><input id="proof" type="file" accept="image/*" onchange="onProofChange(this)"><img id="proofPreview" class="proof-preview" alt="معاينة إثبات الدفع" hidden></div>`:""}
+    ${paid?field("ref","رقم عملية التحويل (أو ارفق صورة الإثبات)",'dir="ltr"'):field("details",(i.field||"المطلوب")+" *")}
+    ${paid?`<div><label for="proof">صورة إثبات الدفع (اختياري)</label><input id="proof" type="file" accept="image/*" onchange="onProofChange(this)"><img id="proofPreview" class="proof-preview" alt="معاينة إثبات الدفع" hidden></div>`:""}
     <div><label for="note">ملاحظة (اختياري)</label><textarea id="note" rows="3" maxlength="500"></textarea></div>
     <p class="notice">ضمان صقر ستور: في حال تم إرسال مبلغ ناقص سيتم إرجاع الأموال إليك، وفي حال واجهت أي مشكلة في تنفيذ الطلب سيتم إرجاع الأموال.</p>
-    <p class="center" style="color:var(--gold)">${paid?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك لتحديد السعر والتفاصيل"}</p>
     <p class="error" id="formError" role="alert"></p>
     <button class="btn btn-gold" id="sendBtn">${paid?"دفعت — أرسل الطلب":"أرسل طلب الحجز"}</button>
   </form></div>`;
 }
-function setQty(d){
-  if(current.boost){
-    qty=Math.min(current.maxQty,Math.max(current.minQty,qty+d));
-    if($("boostQty"))$("boostQty").value=qty;
-  }else{
-    qty=Math.min(20,Math.max(1,qty+d));
-  }
-  $("qty").textContent=qty;
-  $("total").innerHTML=priceHtml(itemTotalUsd(current,qty),1);
-}
-function setExactQty(v){
-  const n=Number(latin(v));
-  if(!Number.isFinite(n))return;
-  qty=Math.min(current.maxQty,Math.max(current.minQty,Math.round(n)));
-  $("qty").textContent=qty;
-  $("total").innerHTML=priceHtml(itemTotalUsd(current,qty),1);
-}
+function setQty(d){qty=Math.min(20,Math.max(1,qty+d));$("qty").textContent=qty;$("total").innerHTML=priceHtml(current.usd,qty)}
 function onProofChange(input){
   const f=input.files&&input.files[0];
   if(!f){proofData="";$("proofPreview").hidden=true;return}
   const reader=new FileReader();
-  reader.onload=()=>{
-    proofData=String(reader.result||"");
-    const img=$("proofPreview");
-    img.src=proofData;
-    img.hidden=false;
-  };
+  reader.onload=()=>{proofData=String(reader.result||"");const img=$("proofPreview");img.src=proofData;img.hidden=false};
   reader.readAsDataURL(f);
 }
 async function copyWallet(b){
@@ -415,8 +366,9 @@ async function copyWallet(b){
 }
 async function sendOrder(e){
   e.preventDefault();
-  const i=current, paid=isPaidItem(i), val=id=>$(id)?latin($(id).value):"";
-  const o={item:i.id,qty,name:val("cname"),phone:phoneClean(val("phone")),targetUrl:val("targetUrl"),player:val("player"),ref:val("ref"),details:val("details"),note:val("note"),hasProof:Boolean(proofData)};
+  const i=current, paid=!!i.usd, val=id=>$(id)?latin($(id).value):"";
+  const finalQty=i.boost?(i.qtyFixed||1):qty;
+  const o={item:i.id,qty:finalQty,name:val("cname"),phone:phoneClean(val("phone")),targetUrl:val("targetUrl"),player:val("player"),ref:val("ref"),details:val("details"),note:val("note"),hasProof:Boolean(proofData)};
   const problem=o.name.length<2?"اكتب اسمك."
     :!validPhone(o.phone)?"اكتب رقم واتساب صحيح."
     :$("targetUrl")&&!/^https?:\/\/.+/i.test(o.targetUrl)?"اكتب رابط الحساب أو المنشور بشكل صحيح."
@@ -428,9 +380,16 @@ async function sendOrder(e){
   const btn=$("sendBtn"), form=btn.form, text=btn.textContent;
   btn.disabled=true;btn.textContent="جارٍ الإرسال...";
   let sent=false;
-  const totalUsd=paid?itemTotalUsd(i,qty):0;
-  const summary=[`${i.name} × ${qty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
-  if(CONFIG.supabaseKey){
+  const totalUsd=paid?Number((i.usd*(i.boost?1:qty)).toFixed(2)):0;
+  const summary=[`${i.name} × ${finalQty}`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`حوالة: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join(" | ");
+
+  if(CONFIG.orderUrl){
+    try{
+      const wr=await fetch(CONFIG.orderUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})});
+      if(wr.ok)sent=true;
+    }catch{}
+  }
+  if(!sent && CONFIG.supabaseKey){
     try{
       const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/orders`,{
         method:"POST",
@@ -440,38 +399,26 @@ async function sendOrder(e){
       sent=r.ok;
     }catch{}
   }
-  if(CONFIG.orderUrl){
-    try{
-      const wr=await fetch(CONFIG.orderUrl,{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({order:o,totalUsd,summary,proofData:proofData||null})
-      });
-      if(wr.ok)sent=true;
-    }catch{}
-  }
   if(sent){form.innerHTML=`<h2 class="center gold-text">وصلنا طلبك</h2><p class="center">${paid?"خلال نصف ساعة يصلك طلبك":"سنتواصل معك قريباً"}</p><p class="notice center">ضمان صقر ستور: في حال إرسال مبلغ ناقص أو وجود أي مشكلة في التنفيذ يتم إرجاع الأموال.</p><a class="btn btn-gold" href="#">الرئيسية</a>`;return}
-  const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name} × ${qty}`,paid&&`المبلغ: ${syp(totalUsd)} ($${totalUsd.toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,o.hasProof&&"ملاحظة: يوجد صورة إثبات دفع (أرفقها في المحادثة)",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
+  const msg=["طلب جديد — صقر ستور",`المنتج: ${i.name} × ${finalQty}`,paid&&`المبلغ: ${syp(totalUsd)} ($${totalUsd.toFixed(2)})`,`الاسم: ${o.name}`,`واتساب: ${o.phone}`,o.targetUrl&&`الرابط: ${o.targetUrl}`,o.player&&`ID: ${o.player}`,o.ref&&`رقم العملية: ${o.ref}`,o.hasProof&&"مرفق: صورة إثبات دفع",o.details&&`التفاصيل: ${o.details}`,o.note&&`ملاحظة: ${o.note}`].filter(Boolean).join("\n");
   btn.disabled=false;btn.textContent=text;
   $("formError").innerHTML=`تعذّر الإرسال التلقائي. <a class="btn" target="_blank" rel="noopener" href="${waLink(msg)}">أرسل الطلب على واتساب</a>`;
 }
 
-async function loadRemotePrices(){
+async function loadRemoteConfig(){
   if(!CONFIG.supabaseKey)return;
   try{
     const r=await fetch(`${CONFIG.supabaseUrl}/rest/v1/price_overrides?select=item_id,usd_price`,{headers:{apikey:CONFIG.supabaseKey}});
-    if(!r.ok)return;
-    const rows=await r.json();
-    if(Array.isArray(rows)){
-      const next={...priceMap};
-      for(const row of rows){
-        if(row&&row.item_id&&typeof Number(row.usd_price)==="number"&&Number(row.usd_price)>0){
-          next[row.item_id]=Number(row.usd_price);
+    if(r.ok){
+      const rows=await r.json();
+      if(Array.isArray(rows)){
+        botControl.priceOverrides=botControl.priceOverrides||{};
+        for(const row of rows){
+          if(row&&row.item_id&&Number(row.usd_price)>0)botControl.priceOverrides[row.item_id]=Number(row.usd_price);
         }
+        store.set("saqr_bot_config",botControl);
+        route();
       }
-      priceMap=next;
-      store.set("saqr_price_overrides",priceMap);
-      route();
     }
   }catch{}
 }
@@ -492,7 +439,7 @@ window.addEventListener("hashchange",()=>{$("search").value="";route()});
 window.addEventListener("scroll",()=>$("up").hidden=$("store").hidden||scrollY<400);
 route();
 loadStoreSettings();
-loadRemotePrices();
+loadRemoteConfig();
 setTimeout(()=>{$("intro").classList.add("out");setTimeout(()=>{$("intro").hidden=true},500)},4000);
 </script>
 </body>
