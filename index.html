@@ -3,7 +3,7 @@
 <meta name="google-site-verification" content="sroatnwLyzFL2YMukwivkWmLDTSgVzJ7_XVeWi1SiB4" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، رشق إنستغرام وفيسبوك، اشتراك ChatGPT، وأرقام واتساب وتلغرام.">
+<meta name="description" content="صقر ستور متجر رقمي لشحن الألعاب، شدات ببجي، جواهر فري فاير، رشق إنستغرام وفيسبوك، اشتراك ChatGPT، وأرقام فيك.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="صقر ستور | متجر رقمي">
@@ -199,11 +199,9 @@ const BASE_ITEMS = [
     BOOST_TIERS.map(n=>({"id":`${k}-${n}`,"name":`${label} ${n.toLocaleString("en-US")}`,"cat":"social","art":["fb"],"boost":true,"qtyFixed":n,"noteBadge":note,"usd":Number(((n/1000)*ratePerK).toFixed(2))}))
   ),
 
-  // أرقام واتساب فيك (بدون سعر، بدون شام كاش، تواصل واتساب أولاً ثم الدفع)
-  {"id":"wa-fake","name":"رقم واتساب فيك","cat":"numbers","art":["num"],"contactOnly":true,"noteBadge":"بدون ضمان — بدون شريحة — استلم أولاً ثم ادفع"},
-
-  // أرقام تلغرام
-  {"id":"tg-num","name":"رقم تلغرام","cat":"telegram_nums","art":["tg"],"contactOnly":true,"noteBadge":"تواصل واتساب أولاً — استلم ثم ادفع"},
+  // قسم الأرقام الفيك (واتساب فيك + تلغرام معاً، بدون سعر وبدون شام كاش)
+  {"id":"wa-fake","name":"رقم واتساب فيك","cat":"numbers","art":["num"],"contactOnly":true,"noteBadge":"تواصل واستلم رقمك"},
+  {"id":"tg-fake","name":"رقم تلغرام","cat":"numbers","art":["tg"],"contactOnly":true,"noteBadge":"تواصل واستلم رقمك"},
 
   // حجز موقع / تطبيق / بوت
   {"id":"bk-app","name":"حجز تطبيق أندرويد","cat":"build","art":["app"],"field":"اسم التطبيق والمزايا"},
@@ -216,12 +214,11 @@ const BASE_CATS = [
   {id:"ff",name:"فري فاير",art:["gem",3]},
   {id:"social",name:"الرشق",art:["instagram"]},
   {id:"subs",name:"الاشتراكات",art:["ai"]},
-  {id:"numbers",name:"أرقام واتساب",art:["num"]},
-  {id:"telegram_nums",name:"أرقام تلغرام",art:["tg"]},
+  {id:"numbers",name:"أرقام فيك",art:["num"]},
   {id:"build",name:"حجز موقع / بوت",art:["bot"]},
   {id:"apps",name:"التطبيقات",art:["app"],emptyNote:"القسم فارغ حالياً."}
 ];
-const CHIPS=[["","الرئيسية"],["games","الألعاب"],["social","الرشق"],["subs","الاشتراكات"],["numbers","أرقام واتساب"],["telegram_nums","أرقام تلغرام"],["build","الحجز"],["apps","التطبيقات"]];
+const CHIPS=[["","الرئيسية"],["games","الألعاب"],["social","الرشق"],["subs","الاشتراكات"],["numbers","أرقام فيك"],["build","الحجز"],["apps","التطبيقات"]];
 
 function art([type,n=1]){
   const O="#ff8c1a",D="#7a3d00";
@@ -327,11 +324,10 @@ function menu(open){
 const priceHtml=(u,q=1)=>`<div class="price">${syp(u*q)}</div><div class="usd">$${(u*q).toFixed(2)}</div>`;
 const itemCard=i=>{
   const actionBtn = i.contactOnly
-    ? `<a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد طلب: "+i.name)}">تواصل واتساب</a>`
+    ? `<a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد "+i.name)}">تواصل واستلم رقمك</a>`
     : `<a class="btn btn-gold" href="#buy/${i.id}">اشتري</a>`;
   return `<article class="item">${art(i.art)}<div class="info"><h3>${i.name}</h3>
-  ${i.noteBadge?`<div class="usd" style="color:var(--gold)">${i.noteBadge}</div>`:""}
-  ${i.contactOnly?`<div class="usd">استلم أولاً ثم ادفع</div>`:(i.usd?priceHtml(i.usd):`<div class="usd">السعر حسب الطلب</div>`)}
+  ${i.contactOnly?"" : (i.noteBadge?`<div class="usd" style="color:var(--gold)">${i.noteBadge}</div>`:"" + (i.usd?priceHtml(i.usd):`<div class="usd">السعر حسب الطلب</div>`))}
   ${actionBtn}</div></article>`;
 };
 const section=(c,list)=>list.length
@@ -364,8 +360,7 @@ function checkout(i){
     return `<div class="stack">
       <div class="head"><h2 class="gold-text">${i.name}</h2><a class="btn btn-small" href="#cat/${i.cat}">رجوع</a></div>
       <div class="box center stack">
-        <p class="notice">${i.noteBadge||"استلم أولاً ثم ادفع"}</p>
-        <a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد "+i.name)}">تواصل عبر واتساب</a>
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="${waLink("مرحباً صقر ستور، أريد "+i.name)}">تواصل واستلم رقمك</a>
       </div>
     </div>`;
   }
